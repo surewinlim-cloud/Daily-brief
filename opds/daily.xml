@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:9117ebdc-5a65-5827-a436-1a05fb835f18</id>
   <title>Daily Brief</title>
-  <updated>2026-11-28T08:50:10Z</updated>
+  <updated>2026-11-28T23:08:00Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/daily.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Daily Brief — Sun 29 Nov 2026</title>
+    <id>urn:uuid:4cf28665-075f-504d-8dcf-a904c3d65269</id>
+    <updated>2026-11-28T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Coalition landslide in Victoria; Taiwan local elections; S&amp;P 500 best week since April 2025; Nvidia said to pause SE Asia server shipments.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-11-29.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Daily Brief — Sat 28 Nov 2026</title>
     <id>urn:uuid:2ac77f72-e5c6-5f6d-8ea7-1e44152efdfc</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>US proposes new tariffs of up to 20% on China, EU; PCE inflation 3.8%; Dow erases 1,100-pt drop; Shanghai party chief probed</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-11-26.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>Daily Brief — Wed 25 Nov 2026</title>
-    <id>urn:uuid:8f0821bf-dc18-5638-ac4e-e5ee53784126</id>
-    <updated>2026-11-24T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Chip stocks give back the Huang rally as the Dow tops 50,000; Anthropic dips below its IPO price; Singapore lifts 2026 growth forecast to ~6%</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-11-25.epub" type="application/epub+zip"/>
   </entry>
 </feed>
