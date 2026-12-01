@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:9117ebdc-5a65-5827-a436-1a05fb835f18</id>
   <title>Daily Brief</title>
-  <updated>2026-12-01T08:50:54Z</updated>
+  <updated>2026-12-01T23:04:22Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/daily.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Daily Brief — Wed 02 Dec 2026</title>
+    <id>urn:uuid:6f5bbd5c-d047-55bc-87f7-0bd5e01c5e3c</id>
+    <updated>2026-12-01T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Wall Street rebounds on chips and AI; Kim Jong Un&#x27;s first state visit to China; Korea&#x27;s chip exports hit a record; Australian house prices post steepest fall in 40 years.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-02.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Daily Brief — Tue 01 Dec 2026</title>
     <id>urn:uuid:60d5cf7d-0126-5a0b-b9fa-d448ea99ebc0</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>Coalition landslide in Victoria; Taiwan local elections; S&amp;P 500 best week since April 2025; Nvidia said to pause SE Asia server shipments.</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-11-29.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>Daily Brief — Sat 28 Nov 2026</title>
-    <id>urn:uuid:2ac77f72-e5c6-5f6d-8ea7-1e44152efdfc</id>
-    <updated>2026-11-27T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Wall St rallies in Black Friday half-day; Victorians vote; Taiwan local elections; Tokyo inflation at 16-month high</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-11-28.epub" type="application/epub+zip"/>
   </entry>
 </feed>
