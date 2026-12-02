@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:8a11ee9a-4bb0-5259-863b-600e32b4367e</id>
   <title>TLDR Pre-Market</title>
-  <updated>2026-12-01T23:04:22Z</updated>
+  <updated>2026-12-02T08:50:40Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/tldr.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>TLDR Pre-Market — Wed 02 Dec 2026</title>
+    <id>urn:uuid:5b42c8c2-726b-5c6b-8770-cd7c84f3f50d</id>
+    <updated>2026-12-01T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>SpaceX and Tesla near an all-stock merger; Amazon to sell its AI chips externally and launches AI office apps against Microsoft; Anthropic delays next-model training to January; Nvidia weighs board overhaul.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-02.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>TLDR Pre-Market — Tue 01 Dec 2026</title>
     <id>urn:uuid:65141ce7-9527-5905-8c5f-48ae2e2610a0</id>
@@ -15,14 +24,5 @@
     <dc:language>en</dc:language>
     <summary>Nvidia pauses SE Asia server shipments via Dell/Super Micro; United Fidelity Bank fails (largest since 2024); OpenAI countersues Apple; SAP weighs 10,000+ job cuts.</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-01.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>TLDR Pre-Market — Sat 28 Nov 2026</title>
-    <id>urn:uuid:266d3165-9691-57d9-ba39-8c94504e727a</id>
-    <updated>2026-11-27T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Nvidia pauses SE Asia server shipments amid China export crackdown; SAP weighs 10,000+ job cuts; FCC clears SpaceX for up to 1M orbital data-centre satellites; Nvidia trims gaming GPU supply.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-11-28.epub" type="application/epub+zip"/>
   </entry>
 </feed>
