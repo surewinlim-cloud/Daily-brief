@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:4b600366-c2b7-5dbf-80ac-9b5b79038e7f</id>
   <title>Tech Earnings</title>
-  <updated>2026-12-02T08:50:40Z</updated>
+  <updated>2026-12-02T23:08:43Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/earnings.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Tech Earnings — Thu 03 Dec 2026</title>
+    <id>urn:uuid:8b8ee0a4-79e4-563a-a0b6-e20820ef4d6b</id>
+    <updated>2026-12-02T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>C3.ai -17% after pulling guidance; Salesforce -10% on soft Q4 guide; Snowflake +9% and Netskope +10% on beat-and-raise.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tech-earnings/tech-earnings-2026-12-03.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Tech Earnings — Wed 02 Dec 2026</title>
     <id>urn:uuid:14c40be8-616b-530a-86bc-6f793aa6bb7f</id>

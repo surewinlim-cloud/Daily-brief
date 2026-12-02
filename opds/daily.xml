@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:9117ebdc-5a65-5827-a436-1a05fb835f18</id>
   <title>Daily Brief</title>
-  <updated>2026-12-02T08:50:40Z</updated>
+  <updated>2026-12-02T23:08:43Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/daily.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Daily Brief — Thu 03 Dec 2026</title>
+    <id>urn:uuid:e69638a9-bb12-50bc-8a08-9bccbe492f32</id>
+    <updated>2026-12-02T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Buffett dies at 96; DOJ subpoenas Nvidia; tech-to-defensives rotation; SIA&#x27;s S$1.21b Air India top-up; 17 killed in Papua unrest.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-03.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Daily Brief — Wed 02 Dec 2026</title>
     <id>urn:uuid:6f5bbd5c-d047-55bc-87f7-0bd5e01c5e3c</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>45 stories: World Business: Tech, World Business: Finance &amp; Markets, Singapore, Southeast Asia, Japan, South Korea, Australia, United States, China, India</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-11-30.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>Daily Brief — Sun 29 Nov 2026</title>
-    <id>urn:uuid:4cf28665-075f-504d-8dcf-a904c3d65269</id>
-    <updated>2026-11-28T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Coalition landslide in Victoria; Taiwan local elections; S&amp;P 500 best week since April 2025; Nvidia said to pause SE Asia server shipments.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-11-29.epub" type="application/epub+zip"/>
   </entry>
 </feed>
