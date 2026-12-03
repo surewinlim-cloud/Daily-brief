@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:9117ebdc-5a65-5827-a436-1a05fb835f18</id>
   <title>Daily Brief</title>
-  <updated>2026-12-03T08:50:34Z</updated>
+  <updated>2026-12-03T23:07:30Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/daily.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Daily Brief — Fri 04 Dec 2026</title>
+    <id>urn:uuid:d1803540-99ec-50d0-82c0-9be5d9e4b66e</id>
+    <updated>2026-12-03T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Huang concedes Nvidia chips likely smuggled to China; bitcoin hits two-year low on quantum-encryption warnings; Rajya Sabha passes delimitation bill.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-04.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Daily Brief — Thu 03 Dec 2026</title>
     <id>urn:uuid:e69638a9-bb12-50bc-8a08-9bccbe492f32</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>Singapore&#x27;s PM Wong rejects US tariff case; Wall St ends worst November since 2008 with AI rebound; Kospi jumps 6%, Nikkei reclaims 60,000; Anthropic delays next model.</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-01.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>Daily Brief — Mon 30 Nov 2026</title>
-    <id>urn:uuid:2917eeb3-2b1e-58db-b08b-4e1259592685</id>
-    <updated>2026-11-29T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>45 stories: World Business: Tech, World Business: Finance &amp; Markets, Singapore, Southeast Asia, Japan, South Korea, Australia, United States, China, India</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-11-30.epub" type="application/epub+zip"/>
   </entry>
 </feed>
