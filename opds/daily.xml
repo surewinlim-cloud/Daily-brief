@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:9117ebdc-5a65-5827-a436-1a05fb835f18</id>
   <title>Daily Brief</title>
-  <updated>2026-12-04T08:49:46Z</updated>
+  <updated>2026-12-04T23:06:51Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/daily.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Daily Brief — Sat 05 Dec 2026</title>
+    <id>urn:uuid:20172d90-55b7-5529-a96c-31246e02eee5</id>
+    <updated>2026-12-04T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>OpenAI revenue report and Nvidia filing delay spark AI sell-off; US sheds 6,000 jobs; RBI hikes 50bp; TSMC lifts Arizona spend to $365bn.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-05.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Daily Brief — Fri 04 Dec 2026</title>
     <id>urn:uuid:d1803540-99ec-50d0-82c0-9be5d9e4b66e</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>Wall Street rebounds on chips and AI; Kim Jong Un&#x27;s first state visit to China; Korea&#x27;s chip exports hit a record; Australian house prices post steepest fall in 40 years.</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-02.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>Daily Brief — Tue 01 Dec 2026</title>
-    <id>urn:uuid:60d5cf7d-0126-5a0b-b9fa-d448ea99ebc0</id>
-    <updated>2026-11-30T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Singapore&#x27;s PM Wong rejects US tariff case; Wall St ends worst November since 2008 with AI rebound; Kospi jumps 6%, Nikkei reclaims 60,000; Anthropic delays next model.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-01.epub" type="application/epub+zip"/>
   </entry>
 </feed>
