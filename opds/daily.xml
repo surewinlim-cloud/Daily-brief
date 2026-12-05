@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:9117ebdc-5a65-5827-a436-1a05fb835f18</id>
   <title>Daily Brief</title>
-  <updated>2026-12-05T08:49:39Z</updated>
+  <updated>2026-12-05T23:06:58Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/daily.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Daily Brief — Sun 06 Dec 2026</title>
+    <id>urn:uuid:0b298559-636c-58bd-86a8-54a6725d7189</id>
+    <updated>2026-12-05T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>OpenAI and Anthropic flag AI-found encryption flaws; Australian killed in Pakistan mine siege; 26 die in Fujian tunnel fire</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-06.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Daily Brief — Sat 05 Dec 2026</title>
     <id>urn:uuid:20172d90-55b7-5529-a96c-31246e02eee5</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>Buffett dies at 96; DOJ subpoenas Nvidia; tech-to-defensives rotation; SIA&#x27;s S$1.21b Air India top-up; 17 killed in Papua unrest.</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-03.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>Daily Brief — Wed 02 Dec 2026</title>
-    <id>urn:uuid:6f5bbd5c-d047-55bc-87f7-0bd5e01c5e3c</id>
-    <updated>2026-12-01T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Wall Street rebounds on chips and AI; Kim Jong Un&#x27;s first state visit to China; Korea&#x27;s chip exports hit a record; Australian house prices post steepest fall in 40 years.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-02.epub" type="application/epub+zip"/>
   </entry>
 </feed>
