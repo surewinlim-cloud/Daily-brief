@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:9117ebdc-5a65-5827-a436-1a05fb835f18</id>
   <title>Daily Brief</title>
-  <updated>2026-12-06T23:09:11Z</updated>
+  <updated>2026-12-07T23:07:03Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/daily.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Daily Brief — Tue 08 Dec 2026</title>
+    <id>urn:uuid:05b3f126-ab98-56e4-a223-cffc1bd40e54</id>
+    <updated>2026-12-07T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Nvidia slides on control-weakness filing; Tesla -10% as SpaceX merger talks end; RBI&#x27;s jumbo hike; Shanghai party chief replaced</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-08.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Daily Brief — Mon 07 Dec 2026</title>
     <id>urn:uuid:2b398dce-1f6b-5664-95ba-f465fa8d6f44</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>OpenAI revenue report and Nvidia filing delay spark AI sell-off; US sheds 6,000 jobs; RBI hikes 50bp; TSMC lifts Arizona spend to $365bn.</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-05.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>Daily Brief — Fri 04 Dec 2026</title>
-    <id>urn:uuid:d1803540-99ec-50d0-82c0-9be5d9e4b66e</id>
-    <updated>2026-12-03T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Huang concedes Nvidia chips likely smuggled to China; bitcoin hits two-year low on quantum-encryption warnings; Rajya Sabha passes delimitation bill.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-04.epub" type="application/epub+zip"/>
   </entry>
 </feed>
