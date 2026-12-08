@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:9117ebdc-5a65-5827-a436-1a05fb835f18</id>
   <title>Daily Brief</title>
-  <updated>2026-12-08T08:50:11Z</updated>
+  <updated>2026-12-08T23:07:55Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/daily.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Daily Brief — Wed 09 Dec 2026</title>
+    <id>urn:uuid:a0b874e9-b6a2-521d-9bb1-93411adb6fce</id>
+    <updated>2026-12-08T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Microsoft seeks AI safety law; EU names AWS and Azure DMA gatekeepers; China&#x27;s trade surplus hits record $1.16tn; Wall St rebounds before Fed</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-09.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Daily Brief — Tue 08 Dec 2026</title>
     <id>urn:uuid:05b3f126-ab98-56e4-a223-cffc1bd40e54</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>OpenAI and Anthropic flag AI-found encryption flaws; Australian killed in Pakistan mine siege; 26 die in Fujian tunnel fire</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-06.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>Daily Brief — Sat 05 Dec 2026</title>
-    <id>urn:uuid:20172d90-55b7-5529-a96c-31246e02eee5</id>
-    <updated>2026-12-04T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>OpenAI revenue report and Nvidia filing delay spark AI sell-off; US sheds 6,000 jobs; RBI hikes 50bp; TSMC lifts Arizona spend to $365bn.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-05.epub" type="application/epub+zip"/>
   </entry>
 </feed>
