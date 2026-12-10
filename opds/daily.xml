@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:9117ebdc-5a65-5827-a436-1a05fb835f18</id>
   <title>Daily Brief</title>
-  <updated>2026-12-10T08:49:32Z</updated>
+  <updated>2026-12-10T23:06:25Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/daily.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Daily Brief — Fri 11 Dec 2026</title>
+    <id>urn:uuid:51331909-7f57-5663-bc0e-d35a26b4890f</id>
+    <updated>2026-12-10T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Wall Street sinks ~3% on sticky inflation and AI-funding worries; Australia&#x27;s cyber-attack wave widens; South Korea impeaches its chief justice.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-11.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Daily Brief — Thu 10 Dec 2026</title>
     <id>urn:uuid:19c781c2-c0ec-5125-935b-5cd06d869a51</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>Nvidia slides on control-weakness filing; Tesla -10% as SpaceX merger talks end; RBI&#x27;s jumbo hike; Shanghai party chief replaced</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-08.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>Daily Brief — Mon 07 Dec 2026</title>
-    <id>urn:uuid:2b398dce-1f6b-5664-95ba-f465fa8d6f44</id>
-    <updated>2026-12-06T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Wall Street starts 23-hour trading; Trump demands a &#x27;giant&#x27; cut before Fed week; Samsung nears record $15bn Modexus deal; Schumer to retire</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-07.epub" type="application/epub+zip"/>
   </entry>
 </feed>
