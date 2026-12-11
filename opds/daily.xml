@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:9117ebdc-5a65-5827-a436-1a05fb835f18</id>
   <title>Daily Brief</title>
-  <updated>2026-12-11T08:50:03Z</updated>
+  <updated>2026-12-11T23:07:40Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/daily.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Daily Brief — Sat 12 Dec 2026</title>
+    <id>urn:uuid:c7bcc818-9951-583c-ae77-65fa8ef4452f</id>
+    <updated>2026-12-11T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Japan&#x27;s record defence plan; Kospi crashes 5.4% while Nasdaq rebounds; oil sinks 6%; Indonesia picks a new VP</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-12.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Daily Brief — Fri 11 Dec 2026</title>
     <id>urn:uuid:51331909-7f57-5663-bc0e-d35a26b4890f</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>Microsoft seeks AI safety law; EU names AWS and Azure DMA gatekeepers; China&#x27;s trade surplus hits record $1.16tn; Wall St rebounds before Fed</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-09.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>Daily Brief — Tue 08 Dec 2026</title>
-    <id>urn:uuid:05b3f126-ab98-56e4-a223-cffc1bd40e54</id>
-    <updated>2026-12-07T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Nvidia slides on control-weakness filing; Tesla -10% as SpaceX merger talks end; RBI&#x27;s jumbo hike; Shanghai party chief replaced</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-08.epub" type="application/epub+zip"/>
   </entry>
 </feed>
