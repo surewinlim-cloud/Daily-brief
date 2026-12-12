@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:8a11ee9a-4bb0-5259-863b-600e32b4367e</id>
   <title>TLDR Pre-Market</title>
-  <updated>2026-12-11T23:07:40Z</updated>
+  <updated>2026-12-12T08:50:12Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/tldr.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>TLDR Pre-Market — Sat 12 Dec 2026</title>
+    <id>urn:uuid:091b70ca-b0d1-51b4-948b-3b3cccc5ed7f</id>
+    <updated>2026-12-11T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Nvidia to keep ownership of systems sold to overseas neoclouds; SpaceX clears zoning for $50bn Colossus 3; Broadcom AI chip revenue +245%; IBM targets ~$5bn quantum bookings by 2030.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-12.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>TLDR Pre-Market — Fri 11 Dec 2026</title>
     <id>urn:uuid:be397cf2-90e6-5125-b75a-e225f14306c7</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>Tesla and SpaceX scrap merger talks; Blue Origin raises $10bn at a $140bn+ valuation; cyberattack halts all LG Energy Solution battery plants; Google doubles Gemini coding-model API prices.</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-09.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>TLDR Pre-Market — Tue 08 Dec 2026</title>
-    <id>urn:uuid:8313948f-ccba-5e05-8521-950a127a724e</id>
-    <updated>2026-12-07T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Nvidia delays its quarterly report over internal-control weaknesses; OpenAI&#x27;s run-rate stalls near $50B as it pivots to revenue before an IPO; Bitcoin halves in a month on AI-cryptography fears; Etched eyes a $40B valuation.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-08.epub" type="application/epub+zip"/>
   </entry>
 </feed>
