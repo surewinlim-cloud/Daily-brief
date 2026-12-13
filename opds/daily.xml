@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:9117ebdc-5a65-5827-a436-1a05fb835f18</id>
   <title>Daily Brief</title>
-  <updated>2026-12-12T23:01:36Z</updated>
+  <updated>2026-12-13T23:07:38Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/daily.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Daily Brief — Mon 14 Dec 2026</title>
+    <id>urn:uuid:006cbb67-9b9e-5471-9946-ba012fad81c3</id>
+    <updated>2026-12-13T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>G20 opens at Trump&#x27;s Doral resort; central-bank week (ECB, BoE, BoJ); Bondi attack anniversary; Changi data leak</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-14.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Daily Brief — Sun 13 Dec 2026</title>
     <id>urn:uuid:a0bf69b2-257d-54ea-9891-9b995f9782f9</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>Wall Street sinks ~3% on sticky inflation and AI-funding worries; Australia&#x27;s cyber-attack wave widens; South Korea impeaches its chief justice.</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-11.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>Daily Brief — Thu 10 Dec 2026</title>
-    <id>urn:uuid:19c781c2-c0ec-5125-935b-5cd06d869a51</id>
-    <updated>2026-12-09T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Fed hikes to 4.00–4.25% and signals two more in 2027; Micron jumps 11%; North Korea fires missiles before Trump–Xi G20 talks</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-10.epub" type="application/epub+zip"/>
   </entry>
 </feed>
