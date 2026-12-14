@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:9117ebdc-5a65-5827-a436-1a05fb835f18</id>
   <title>Daily Brief</title>
-  <updated>2026-12-13T23:07:38Z</updated>
+  <updated>2026-12-14T23:02:33Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/daily.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Daily Brief — Tue 15 Dec 2026</title>
+    <id>urn:uuid:018aa492-0152-5470-8b72-109d3a77df1a</id>
+    <updated>2026-12-14T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Oracle beat lifts AI mood after a 1.2% S&amp;P slide; Trump announces a Christmas ceasefire for Russia and Ukraine at the G20; Japan&#x27;s tankan hits a 35-year high; India posts a record trade deficit.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-15.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Daily Brief — Mon 14 Dec 2026</title>
     <id>urn:uuid:006cbb67-9b9e-5471-9946-ba012fad81c3</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>Japan&#x27;s record defence plan; Kospi crashes 5.4% while Nasdaq rebounds; oil sinks 6%; Indonesia picks a new VP</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-12.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>Daily Brief — Fri 11 Dec 2026</title>
-    <id>urn:uuid:51331909-7f57-5663-bc0e-d35a26b4890f</id>
-    <updated>2026-12-10T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Wall Street sinks ~3% on sticky inflation and AI-funding worries; Australia&#x27;s cyber-attack wave widens; South Korea impeaches its chief justice.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-11.epub" type="application/epub+zip"/>
   </entry>
 </feed>
