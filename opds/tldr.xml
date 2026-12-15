@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:8a11ee9a-4bb0-5259-863b-600e32b4367e</id>
   <title>TLDR Pre-Market</title>
-  <updated>2026-12-14T23:02:33Z</updated>
+  <updated>2026-12-15T08:50:33Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/tldr.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>TLDR Pre-Market — Tue 15 Dec 2026</title>
+    <id>urn:uuid:7be88fd0-d63c-5741-8e07-1e437b8f4915</id>
+    <updated>2026-12-14T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Nvidia&#x27;s filing shows $118bn of guarantees; DeepSeek eyes a $250bn IPO; Plaid plans a $15bn+ listing; Affirm wins FDIC approval for its own bank.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-15.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>TLDR Pre-Market — Sat 12 Dec 2026</title>
     <id>urn:uuid:091b70ca-b0d1-51b4-948b-3b3cccc5ed7f</id>
@@ -15,32 +24,5 @@
     <dc:language>en</dc:language>
     <summary>Nvidia to keep ownership of systems sold to overseas neoclouds; SpaceX clears zoning for $50bn Colossus 3; Broadcom AI chip revenue +245%; IBM targets ~$5bn quantum bookings by 2030.</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-12.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>TLDR Pre-Market — Fri 11 Dec 2026</title>
-    <id>urn:uuid:be397cf2-90e6-5125-b75a-e225f14306c7</id>
-    <updated>2026-12-10T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Nvidia cuts Huang&#x27;s pay to $1 and flags new legal challenges; Rivian to supply Uber up to 50,000 robotaxis from 2028; Google embeds its Gemini agent in Workspace; Capital One tests credit cards off Mastercard&#x27;s network.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-11.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>TLDR Pre-Market — Thu 10 Dec 2026</title>
-    <id>urn:uuid:b46b114c-5e8f-5ddc-b417-da7c03183523</id>
-    <updated>2026-12-09T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Samsung lifts DRAM prices another 20%; EU puts AWS and Azure under DMA gatekeeper rules; Super Micro co-founder charged over $2.5bn Nvidia GPU diversion; Google plans ads in Gemini.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-10.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>TLDR Pre-Market — Wed 09 Dec 2026</title>
-    <id>urn:uuid:4334b020-1e65-53d7-942b-952bec5d394e</id>
-    <updated>2026-12-08T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Tesla and SpaceX scrap merger talks; Blue Origin raises $10bn at a $140bn+ valuation; cyberattack halts all LG Energy Solution battery plants; Google doubles Gemini coding-model API prices.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-09.epub" type="application/epub+zip"/>
   </entry>
 </feed>
