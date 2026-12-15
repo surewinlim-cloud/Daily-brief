@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:9117ebdc-5a65-5827-a436-1a05fb835f18</id>
   <title>Daily Brief</title>
-  <updated>2026-12-15T08:50:33Z</updated>
+  <updated>2026-12-15T23:07:04Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/daily.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Daily Brief — Wed 16 Dec 2026</title>
+    <id>urn:uuid:89fa1a10-64e1-550e-bec9-f82a42afd410</id>
+    <updated>2026-12-15T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Wall Street slides 1.3% and the Dow turns negative for 2026; Nvidia halts shipments of four export-compliant chips to China; Trump and Xi weigh a short truce extension; Japan cuts food tax to 1%.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-16.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Daily Brief — Tue 15 Dec 2026</title>
     <id>urn:uuid:018aa492-0152-5470-8b72-109d3a77df1a</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>US shutdown averted as Trump signs stopgap; oil&#x27;s 6% plunge and a chip rebound cap a rough Wall Street week; Anthropic heads into the Nasdaq-100.</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-13.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>Daily Brief — Sat 12 Dec 2026</title>
-    <id>urn:uuid:c7bcc818-9951-583c-ae77-65fa8ef4452f</id>
-    <updated>2026-12-11T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Japan&#x27;s record defence plan; Kospi crashes 5.4% while Nasdaq rebounds; oil sinks 6%; Indonesia picks a new VP</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-12.epub" type="application/epub+zip"/>
   </entry>
 </feed>
