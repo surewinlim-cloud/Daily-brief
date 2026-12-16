@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:9117ebdc-5a65-5827-a436-1a05fb835f18</id>
   <title>Daily Brief</title>
-  <updated>2026-12-16T08:49:57Z</updated>
+  <updated>2026-12-16T23:07:53Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/daily.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Daily Brief — Thu 17 Dec 2026</title>
+    <id>urn:uuid:a014c7c5-490e-54a0-8cad-5397ac534344</id>
+    <updated>2026-12-16T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>47 stories: World Business: Tech, World Business: Finance &amp; Markets, Singapore, Southeast Asia, Japan, South Korea, Australia, United States, China, India</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-17.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Daily Brief — Wed 16 Dec 2026</title>
     <id>urn:uuid:89fa1a10-64e1-550e-bec9-f82a42afd410</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>G20 opens at Trump&#x27;s Doral resort; central-bank week (ECB, BoE, BoJ); Bondi attack anniversary; Changi data leak</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-14.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>Daily Brief — Sun 13 Dec 2026</title>
-    <id>urn:uuid:a0bf69b2-257d-54ea-9891-9b995f9782f9</id>
-    <updated>2026-12-12T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>US shutdown averted as Trump signs stopgap; oil&#x27;s 6% plunge and a chip rebound cap a rough Wall Street week; Anthropic heads into the Nasdaq-100.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-13.epub" type="application/epub+zip"/>
   </entry>
 </feed>

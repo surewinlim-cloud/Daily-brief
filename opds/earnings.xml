@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:4b600366-c2b7-5dbf-80ac-9b5b79038e7f</id>
   <title>Tech Earnings</title>
-  <updated>2026-12-16T08:49:57Z</updated>
+  <updated>2026-12-16T23:07:53Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/earnings.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Tech Earnings — Thu 17 Dec 2026</title>
+    <id>urn:uuid:1fccb261-cca2-5a7e-b7e9-d5f920fe4e96</id>
+    <updated>2026-12-16T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Jabil jumps about 18% after a beat and a big AI-driven raise. Micron reports Thursday after the US close.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tech-earnings/tech-earnings-2026-12-17.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Tech Earnings — Tue 15 Dec 2026</title>
     <id>urn:uuid:35eac467-75b5-5ccd-b3a0-135ff19b6ec4</id>
