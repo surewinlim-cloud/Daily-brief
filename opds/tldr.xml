@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:8a11ee9a-4bb0-5259-863b-600e32b4367e</id>
   <title>TLDR Pre-Market</title>
-  <updated>2026-12-15T23:07:04Z</updated>
+  <updated>2026-12-16T08:49:57Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/tldr.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>TLDR Pre-Market — Wed 16 Dec 2026</title>
+    <id>urn:uuid:dc844b83-1a08-50cd-86c1-d0b503757e67</id>
+    <updated>2026-12-15T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Oracle resells Microsoft&#x27;s dropped GPU capacity at a 12% premium; Adobe&#x27;s fiscal 2027 outlook misses; Cognition raises $3bn+ at $78bn; Meta and Microsoft 365 suffer outages.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-16.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>TLDR Pre-Market — Tue 15 Dec 2026</title>
     <id>urn:uuid:7be88fd0-d63c-5741-8e07-1e437b8f4915</id>
@@ -15,14 +24,5 @@
     <dc:language>en</dc:language>
     <summary>Nvidia&#x27;s filing shows $118bn of guarantees; DeepSeek eyes a $250bn IPO; Plaid plans a $15bn+ listing; Affirm wins FDIC approval for its own bank.</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-15.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>TLDR Pre-Market — Sat 12 Dec 2026</title>
-    <id>urn:uuid:091b70ca-b0d1-51b4-948b-3b3cccc5ed7f</id>
-    <updated>2026-12-11T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Nvidia to keep ownership of systems sold to overseas neoclouds; SpaceX clears zoning for $50bn Colossus 3; Broadcom AI chip revenue +245%; IBM targets ~$5bn quantum bookings by 2030.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-12.epub" type="application/epub+zip"/>
   </entry>
 </feed>
