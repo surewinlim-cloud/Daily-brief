@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:8a11ee9a-4bb0-5259-863b-600e32b4367e</id>
   <title>TLDR Pre-Market</title>
-  <updated>2026-12-18T23:07:58Z</updated>
+  <updated>2026-12-19T08:49:58Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/tldr.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>TLDR Pre-Market — Sat 19 Dec 2026</title>
+    <id>urn:uuid:8ea156e4-851b-5751-bcb8-3afb174e01c7</id>
+    <updated>2026-12-18T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Micron&#x27;s $63.6bn record quarter and $68bn guide; Nvidia&#x27;s Vera Rubin revenue-share pitch to clouds; Copilot seat growth slows; Optimum files Chapter 11.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-19.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>TLDR Pre-Market — Fri 18 Dec 2026</title>
     <id>urn:uuid:316ab8d0-9eed-5701-bcee-2ed1b75b00bc</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>Oracle resells Microsoft&#x27;s dropped GPU capacity at a 12% premium; Adobe&#x27;s fiscal 2027 outlook misses; Cognition raises $3bn+ at $78bn; Meta and Microsoft 365 suffer outages.</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-16.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>TLDR Pre-Market — Tue 15 Dec 2026</title>
-    <id>urn:uuid:7be88fd0-d63c-5741-8e07-1e437b8f4915</id>
-    <updated>2026-12-14T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Nvidia&#x27;s filing shows $118bn of guarantees; DeepSeek eyes a $250bn IPO; Plaid plans a $15bn+ listing; Affirm wins FDIC approval for its own bank.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-15.epub" type="application/epub+zip"/>
   </entry>
 </feed>
