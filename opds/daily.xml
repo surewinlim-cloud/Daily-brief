@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:9117ebdc-5a65-5827-a436-1a05fb835f18</id>
   <title>Daily Brief</title>
-  <updated>2026-12-19T08:49:58Z</updated>
+  <updated>2026-12-19T23:07:16Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/daily.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Daily Brief — Sun 20 Dec 2026</title>
+    <id>urn:uuid:29fa84e2-ab48-5113-bd2c-f983a2875323</id>
+    <updated>2026-12-19T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>US blacklists 47 firms over AI chip diversion · Oil&#x27;s biggest weekly gain in two months on Iran shipping attacks · Singapore&#x27;s first F-35B unveiled</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-20.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Daily Brief — Sat 19 Dec 2026</title>
     <id>urn:uuid:80e2014b-98b7-5fb7-8cc1-a12aea9e594b</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>47 stories: World Business: Tech, World Business: Finance &amp; Markets, Singapore, Southeast Asia, Japan, South Korea, Australia, United States, China, India</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-17.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>Daily Brief — Wed 16 Dec 2026</title>
-    <id>urn:uuid:89fa1a10-64e1-550e-bec9-f82a42afd410</id>
-    <updated>2026-12-15T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Wall Street slides 1.3% and the Dow turns negative for 2026; Nvidia halts shipments of four export-compliant chips to China; Trump and Xi weigh a short truce extension; Japan cuts food tax to 1%.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-16.epub" type="application/epub+zip"/>
   </entry>
 </feed>
