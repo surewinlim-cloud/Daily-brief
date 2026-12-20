@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:9117ebdc-5a65-5827-a436-1a05fb835f18</id>
   <title>Daily Brief</title>
-  <updated>2026-12-19T23:07:16Z</updated>
+  <updated>2026-12-20T23:07:26Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/daily.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Daily Brief — Mon 21 Dec 2026</title>
+    <id>urn:uuid:f9f14a2c-9486-54cd-b518-f96d2497a943</id>
+    <updated>2026-12-20T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Senate passes AI chip export package; Anthropic joins Nasdaq-100; QantasLink pilots strike; Korea&#x27;s chief-justice impeachment fight</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-21.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Daily Brief — Sun 20 Dec 2026</title>
     <id>urn:uuid:29fa84e2-ab48-5113-bd2c-f983a2875323</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>49 stories: World Business: Tech, World Business: Finance &amp; Markets, Singapore, Southeast Asia, Japan, South Korea, Australia, United States, China, India</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-18.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>Daily Brief — Thu 17 Dec 2026</title>
-    <id>urn:uuid:a014c7c5-490e-54a0-8cad-5397ac534344</id>
-    <updated>2026-12-16T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>47 stories: World Business: Tech, World Business: Finance &amp; Markets, Singapore, Southeast Asia, Japan, South Korea, Australia, United States, China, India</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-17.epub" type="application/epub+zip"/>
   </entry>
 </feed>
