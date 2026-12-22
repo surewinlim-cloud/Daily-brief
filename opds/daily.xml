@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:9117ebdc-5a65-5827-a436-1a05fb835f18</id>
   <title>Daily Brief</title>
-  <updated>2026-12-22T08:50:47Z</updated>
+  <updated>2026-12-22T23:06:58Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/daily.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Daily Brief — Wed 23 Dec 2026</title>
+    <id>urn:uuid:459a4611-ce2e-5f35-a0ee-1ba88e7ab9d0</id>
+    <updated>2026-12-22T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Congress passes AI chip export curbs 331-0 and chip stocks slide; Singapore names inspector in Megaspeed probe; Malaysia swears in new finance minister.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-23.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Daily Brief — Tue 22 Dec 2026</title>
     <id>urn:uuid:4217668c-7062-5cac-bc00-54de55866021</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>US blacklists 47 firms over AI chip diversion · Oil&#x27;s biggest weekly gain in two months on Iran shipping attacks · Singapore&#x27;s first F-35B unveiled</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-20.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>Daily Brief — Sat 19 Dec 2026</title>
-    <id>urn:uuid:80e2014b-98b7-5fb7-8cc1-a12aea9e594b</id>
-    <updated>2026-12-18T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Anthropic tops $2tn ahead of Nasdaq-100 entry; BOJ lifts rates to 31-year high; Australia&#x27;s Bondi royal commission reports</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-19.epub" type="application/epub+zip"/>
   </entry>
 </feed>
