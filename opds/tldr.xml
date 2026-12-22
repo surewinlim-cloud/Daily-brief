@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:8a11ee9a-4bb0-5259-863b-600e32b4367e</id>
   <title>TLDR Pre-Market</title>
-  <updated>2026-12-21T23:02:51Z</updated>
+  <updated>2026-12-22T08:50:47Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/tldr.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>TLDR Pre-Market — Tue 22 Dec 2026</title>
+    <id>urn:uuid:59ed670b-c5ce-5595-a20b-8e50ca9f4b68</id>
+    <updated>2026-12-21T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Anthropic tops $2T ahead of Monday&#x27;s Nasdaq-100 entry; Senate passes chip-export package, House vote due; Nvidia pauses compliant China chip sales; Block pays ~$1bn AML settlement.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-22.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>TLDR Pre-Market — Sat 19 Dec 2026</title>
     <id>urn:uuid:8ea156e4-851b-5751-bcb8-3afb174e01c7</id>
@@ -15,32 +24,5 @@
     <dc:language>en</dc:language>
     <summary>Micron&#x27;s $63.6bn record quarter and $68bn guide; Nvidia&#x27;s Vera Rubin revenue-share pitch to clouds; Copilot seat growth slows; Optimum files Chapter 11.</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-19.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>TLDR Pre-Market — Fri 18 Dec 2026</title>
-    <id>urn:uuid:316ab8d0-9eed-5701-bcee-2ed1b75b00bc</id>
-    <updated>2026-12-17T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Sequoia raises a Stripe continuation fund at $159bn; private software loan write-downs hit a six-year high; Anthropic and Arm team on an AI-for-hardware standard; Apple scales back Vision Pro.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-18.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>TLDR Pre-Market — Thu 17 Dec 2026</title>
-    <id>urn:uuid:811ca571-e863-5c95-9578-dceef8387b18</id>
-    <updated>2026-12-16T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Cloudflare lands an $8.6bn AI compute deal and lifts its forecast; Oracle says its AI build-out is funded through fiscal 2030; OpenAI&#x27;s Broadcom-built chip beats Nvidia on one efficiency test; FCC clears Rocket Lab&#x27;s $8bn Iridium purchase.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-17.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>TLDR Pre-Market — Wed 16 Dec 2026</title>
-    <id>urn:uuid:dc844b83-1a08-50cd-86c1-d0b503757e67</id>
-    <updated>2026-12-15T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Oracle resells Microsoft&#x27;s dropped GPU capacity at a 12% premium; Adobe&#x27;s fiscal 2027 outlook misses; Cognition raises $3bn+ at $78bn; Meta and Microsoft 365 suffer outages.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-16.epub" type="application/epub+zip"/>
   </entry>
 </feed>
