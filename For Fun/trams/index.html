@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Melbourne free tram stops</title>
-<meta name="description" content="Find the nearest free tram stop in Melbourne's Free Tram Zone, with its closest landmark, its routes and where free travel ends.">
+<meta name="description" content="Pick a landmark and see which free tram takes you there in Melbourne's Free Tram Zone, or find your nearest free stop.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#121212" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='white'/%3E%3Cpath d='M2 16h28' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='7' fill='white' stroke='%23d3321d' stroke-width='2.5'/%3E%3C/svg%3E">
@@ -18,6 +18,26 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 body{height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 /* Each screen fits. It can scroll only if the reader enlarges the text. */
 main{flex:1;min-height:0;display:flex;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left))}
+.ask{position:relative;display:grid;border:1px solid var(--ink);border-radius:16px;max-width:420px;flex:none}
+.ask>button:not(#gx){display:grid;grid-template-columns:46px 1fr;align-items:center;min-height:58px;padding:0 56px 0 18px;text-align:left;background:none;border-radius:16px}
+.ask small{color:var(--mut);font-size:14px}.ask span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ask .no{color:var(--mut)}
+#gt{border-top:1px solid var(--line)!important;border-radius:0 0 16px 16px!important}
+#gx{position:absolute;right:6px;top:calc(50% - 22px);width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+#go{justify-content:center;gap:clamp(12px,3vh,22px)}
+#go .art{width:100%;max-width:420px;height:auto;max-height:22vh}
+.srch{height:44px;width:100%;border-bottom:1px solid var(--ink);flex:none;-webkit-appearance:none}.srch::placeholder{color:var(--mut);opacity:1}
+#pc{justify-content:space-between;max-width:420px;gap:8px}
+.plist{list-style:none;margin:4px 0 0;padding:0;flex:1;min-height:0;overflow:hidden}
+.plist button{display:flex;align-items:center;gap:14px;width:100%;height:48px;text-align:left;border-bottom:1px solid var(--line)}
+.plist span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tl{flex:1;min-height:0;display:flex;flex-direction:column;margin:clamp(12px,4vh,32px) 0 8px}
+.leg{display:grid;grid-template-columns:22px 1fr;gap:14px}
+.leg i{position:relative;display:block}.leg i:before{content:"";position:absolute;left:3px;top:5px;width:15px;height:15px;border-radius:50%;border:1.4px solid var(--ink);background:var(--bg);z-index:1}
+.leg.last i:before{border:3px solid var(--red)}.leg.ride i:before{display:none}
+.leg i:after{content:"";position:absolute;left:10px;top:12px;bottom:-12px;border-left:1.4px solid var(--ink)}.leg.last i:after{display:none}.leg.walk i:after{border-left-style:dotted;border-left-width:2px}
+.leg div{padding-bottom:clamp(8px,2.2vh,20px);font-size:17px;line-height:1.3}.leg small{display:block;font-size:14px;color:var(--mut)}
+.leg.ride div{font-size:15px;color:var(--mut)}
+.two{display:grid;gap:10px;flex:none;grid-template-columns:1fr 1fr;max-width:520px}.two .pill{padding:0 8px}.two .pill:only-child{grid-column:1/-1}
 .v{flex:1;display:flex;flex-direction:column;max-width:1000px;margin:0 auto;min-height:0}
 h1,h1 select{font-size:clamp(25px,7vw,36px);font-weight:300;line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
 p{margin:0}
@@ -29,6 +49,7 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .pill{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;width:100%;max-width:420px;border:1px solid var(--ink);border-radius:25px;padding:0 20px;flex:none}
 .pill .ic{stroke:var(--red)}.pill:disabled{color:var(--mut)}
+#info a{display:inline-block;padding:4px 0}
 nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);padding:0 max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left))}
 nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:56px;font-size:13px;text-decoration:none;color:var(--mut);border-top:2px solid transparent;margin-top:-1px}
 nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
@@ -92,17 +113,34 @@ nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
 #info ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(10px,2.2vh,20px)}
 #info li{display:grid;grid-template-columns:24px 1fr;gap:14px;align-items:start;max-width:60ch}
 #info .fine{font-size:13px;color:var(--mut);max-width:70ch}
-@media(max-height:480px){#list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-content:start}#list li{background:none!important}#panel{height:52px}#panel .o{display:none}#near .art{display:none}}
-@media(max-height:600px){#info li{font-size:15px}#info .fine{font-size:12.5px;line-height:1.35}#info,#near{gap:12px}}
+@media(max-height:480px){#list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-content:start}#list li{background:none!important}#panel{height:52px}#panel .o{display:none}#go .art{display:none}}
+@media(max-height:660px){.leg div{font-size:15px;padding-bottom:6px}.leg.ride div{font-size:14px}.leg .o{display:none}#tl{margin:10px 0 4px}#trip h1{font-size:23px}#info li{font-size:15px}#info .fine{font-size:12.5px;line-height:1.35}#info,#near{gap:12px}}
 </style>
 </head>
 <body>
 <main>
-<section class="v" id="near">
+<section class="v" id="go">
 <svg class="art ic" viewBox="0 0 300 120" aria-hidden="true"><path d="M0 112h300M60 100h180M66 34h168a12 12 0 0 1 12 12v42a12 12 0 0 1-12 12H66a12 12 0 0 1-12-12V46a12 12 0 0 1 12-12zM54 74h192M70 46h26v28H70zM106 46h26v28h-26zM142 46h16v54h-16zM168 46h26v28h-26zM204 46h26v28h-26zM120 34l30-24 30 24M128 10h44"/><circle cx="92" cy="106" r="6"/><circle cx="208" cy="106" r="6"/></svg>
+<h1>Where do you want to go?</h1>
+<div class="ask"><button type="button" id="gf"><small>From</small><span id="gfv"></span></button><button type="button" id="gt"><small>To</small><span id="gtv"></span></button><button type="button" id="gx" aria-label="Swap start and destination"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/></svg></button></div>
+<button type="button" class="pill" id="gg">Find my tram</button>
+<p id="gm" class="mut" role="status"></p>
+</section>
+<section class="v" id="pick" hidden>
+<div class="head"><h1 id="pt"></h1><button type="button" id="pp" aria-label="Previous page"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="pn" aria-label="Next page"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<input id="pq" class="srch" type="search" placeholder="Search landmarks" aria-label="Search landmarks" autocomplete="off">
+<div class="tabs" id="pc"><button type="button" data-c="">All</button><button type="button" data-c="shop food">Shops</button><button type="button" data-c="civic book stadium">Sights</button><button type="button" data-c="park water">Outdoors</button><button type="button" data-c="train">Trains</button></div>
+<ul id="pl" class="plist"></ul>
+<p class="mut" id="pf" aria-live="polite"></p>
+</section>
+<section class="v" id="trip" hidden>
+<p class="mut" id="tk"></p><h1 id="tt"></h1>
+<div id="tl"></div>
+<div class="two" id="ta"></div>
+</section>
+<section class="v" id="near" hidden>
 <h1>Where's my nearest free tram stop?</h1>
 <button type="button" class="pill" id="loc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7.5-7.6 7.5-12.7a7.5 7.5 0 0 0-15 0C4.5 14.4 12 22 12 22z"/><circle cx="12" cy="9.3" r="2.6"/></svg><span id="lt">Find my nearest stop</span></button>
-<label>On <select id="rt"><option value="">any route</option></select></label>
 <p id="msg" class="mut" role="status">Your location stays on your device.</p>
 </section>
 <section class="v" id="map" hidden>
@@ -131,14 +169,15 @@ nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
 <ol><li><i class="key"><i></i></i><span>Ride only between free stops and you don't need a myki.</span></li>
 <li><i class="key"><i class="e"></i></i><span>Going past a filled-in stop? On some routes that's the last free one, so touch on before you ride.</span></li>
 <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19zM12 10v4.500M12 17.300v.01"/></svg><span>Stops can close or move. Follow the signs at the stop.</span></li></ol>
-<p class="fine">Unofficial guide, December 2026. Zone limits are from the state's December 2019 table. Stop names are from public maps and lists. Landmarks were picked by hand. Distances are approximate, in a straight line. <a href="https://transport.vic.gov.au/plan-a-journey/network-maps/melbourne-public-transport-maps">Official map</a></p>
+<p><a href="#routes">Look up a route by number</a></p>
+<p class="fine">Unofficial guide, December 2026. Zone limits are from the state's December 2019 table. Stop names are from public maps and lists. Landmarks were picked by hand. Distances are approximate, in a straight line. The trip finder skips the City Circle (35), which is daytime only and one way. <a href="https://transport.vic.gov.au/plan-a-journey/network-maps/melbourne-public-transport-maps">Official map</a></p>
 </section>
 </main>
 <nav aria-label="Screens">
+<a href="#go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V9h12M13 5l4 4-4 4"/></svg>Go</a>
 <a href="#near"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7.5-7.6 7.5-12.700a7.5 7.5 0 0 0-15 0C4.5 14.4 12 22 12 22z"/><circle cx="12" cy="9.3" r="2.6"/></svg>Nearest</a>
 <a href="#map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18M8 3v18M16 3v18"/></svg>Map</a>
 <a href="#stops"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18M11 6h9M11 12h9M11 18h9"/></svg>Stops</a>
-<a href="#routes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h7a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h7"/></svg>Routes</a>
 <a href="#info"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>Rules</a>
 </nav>
 <script>
@@ -231,6 +270,53 @@ const R=[
 {"route": "96", "streets": "Bourke St, Spencer St", "end_a": "Stop 10, Parliament Station", "end_b": "Stop 124, Batman Park"},
 {"route": "109", "streets": "Collins St, Spencer St", "end_a": "Stop 8, Spring St", "end_b": "Stop 124, Batman Park"}
 ];
+const M=[
+{"name": "Flinders Street Station", "icon": "train", "at": [[3, 1], [4, 0], [40, 0], [41, 0]]},
+{"name": "Queen Victoria Market", "icon": "shop", "at": [[8, 0], [9, 0], [14, 0], [15, 0]]},
+{"name": "Federation Square", "icon": "civic", "at": [[3, 0], [41, 1], [42, 1]]},
+{"name": "Bourke Street Mall", "icon": "shop", "at": [[1, 0], [6, 0], [25, 0], [26, 0]]},
+{"name": "State Library Victoria", "icon": "book", "at": [[0, 0], [34, 0]]},
+{"name": "Melbourne Central", "icon": "shop", "at": [[0, 1], [7, 0], [33, 0], [34, 1]]},
+{"name": "Southern Cross Station", "icon": "train", "at": [[16, 0], [22, 0], [47, 0], [57, 0]]},
+{"name": "Marvel Stadium", "icon": "stadium", "at": [[49, 0], [50, 1], [51, 0]]},
+{"name": "Chinatown", "icon": "food", "at": [[1, 1], [26, 1], [27, 0]]},
+{"name": "80 Collins", "icon": "shop", "at": [[20, 0]]},
+{"name": "Batman Park", "icon": "park", "at": [[37, 0], [48, 0]]},
+{"name": "Block Arcade", "icon": "shop", "at": [[5, 0], [18, 0]]},
+{"name": "Carlton Gardens", "icon": "park", "at": [[30, 1], [36, 0]]},
+{"name": "Collins Place", "icon": "shop", "at": [[20, 1]]},
+{"name": "Collins234", "icon": "shop", "at": [[2, 1], [19, 1]]},
+{"name": "DFO South Wharf", "icon": "shop", "at": [[53, 1]]},
+{"name": "The District Docklands", "icon": "shop", "at": [[55, 1], [56, 0]]},
+{"name": "Docklands Community Garden", "icon": "park", "at": [[60, 0]]},
+{"name": "Docklands Park", "icon": "park", "at": [[52, 0], [59, 0]]},
+{"name": "Flagstaff Gardens", "icon": "park", "at": [[13, 0], [31, 0], [32, 0], [45, 0]]},
+{"name": "Forum Melbourne", "icon": "civic", "at": [[42, 0]]},
+{"name": "The Goods Shed", "icon": "civic", "at": [[58, 0]]},
+{"name": "Hardware Lane", "icon": "food", "at": [[24, 0]]},
+{"name": "Immigration Museum", "icon": "civic", "at": [[10, 0], [39, 0]]},
+{"name": "Library at The Dock", "icon": "book", "at": [[61, 0]]},
+{"name": "Melbourne Town Hall", "icon": "civic", "at": [[2, 0], [19, 0]]},
+{"name": "Mission to Seafarers", "icon": "civic", "at": [[53, 0], [54, 0]]},
+{"name": "NewQuay Promenade", "icon": "water", "at": [[55, 0]]},
+{"name": "O'Brien Icehouse", "icon": "stadium", "at": [[56, 1]]},
+{"name": "Old Melbourne Gaol", "icon": "civic", "at": [[35, 0]]},
+{"name": "Old Treasury Building", "icon": "civic", "at": [[21, 0]]},
+{"name": "Olderfleet Buildings", "icon": "civic", "at": [[11, 0], [17, 0]]},
+{"name": "Parliament Gardens", "icon": "park", "at": [[29, 0]]},
+{"name": "Parliament House", "icon": "civic", "at": [[28, 0], [29, 1]]},
+{"name": "Princess Theatre", "icon": "civic", "at": [[28, 1], [29, 1]]},
+{"name": "Rialto Towers", "icon": "civic", "at": [[17, 1]]},
+{"name": "Royal Arcade", "icon": "shop", "at": [[6, 1], [25, 1]]},
+{"name": "Royal Exhibition Building", "icon": "civic", "at": [[30, 0], [36, 1]]},
+{"name": "SEA LIFE Melbourne Aquarium", "icon": "water", "at": [[10, 1], [38, 0]]},
+{"name": "Spencer Outlet Centre", "icon": "shop", "at": [[22, 1], [46, 0]]},
+{"name": "St Collins Lane", "icon": "shop", "at": [[18, 1], [5, 1]]},
+{"name": "Supreme Court of Victoria", "icon": "civic", "at": [[12, 0], [23, 0]]},
+{"name": "Treasury Gardens", "icon": "park", "at": [[21, 1], [43, 0]]},
+{"name": "Victoria Harbour", "icon": "water", "at": [[50, 0], [61, 1]]}
+];
+const T={"1": {"q": [0, 1, 2, 3], "to": ["South Melbourne Beach", "East Coburg"]}, "3": {"q": [0, 1, 2, 3], "to": ["East Malvern", "Melbourne University"]}, "5": {"q": [0, 1, 2, 3], "to": ["Malvern", "Melbourne University"]}, "6": {"q": [0, 1, 2, 3], "to": ["Glen Iris", "Moreland"]}, "16": {"q": [0, 1, 2, 3], "to": ["Kew", "Melbourne University"]}, "64": {"q": [0, 1, 2, 3], "to": ["East Brighton", "Melbourne University"]}, "67": {"q": [0, 1, 2, 3], "to": ["Carnegie", "Melbourne University"]}, "72": {"q": [0, 1, 2, 3], "to": ["Camberwell", "Melbourne University"]}, "19": {"q": [8, 7, 6, 5, 4], "to": ["Flinders Street Station", "North Coburg"]}, "59": {"q": [8, 7, 6, 5, 4], "to": ["Flinders Street Station", "Airport West"]}, "57": {"q": [9, 8, 7, 6, 5, 4], "to": ["Flinders Street Station", "West Maribyrnong"]}, "58": {"q": [15, 14, 13, 12, 11, 10], "to": ["Toorak", "West Coburg"]}, "11": {"q": [21, 20, 19, 18, 17, 16, 57, 58, 59, 60, 61], "to": ["Victoria Harbour Docklands", "West Preston"]}, "48": {"q": [21, 20, 19, 18, 17, 16, 57, 58, 59, 60, 61], "to": ["Victoria Harbour Docklands", "North Balwyn"]}, "12": {"q": [21, 20, 19, 18, 17, 16, 48], "to": ["St Kilda", "Victoria Gardens"]}, "109": {"q": [21, 20, 19, 18, 17, 16, 48], "to": ["Port Melbourne", "Box Hill"]}, "96": {"q": [29, 28, 27, 26, 25, 24, 23, 22, 47, 48], "to": ["St Kilda Beach", "East Brunswick"]}, "86": {"q": [29, 28, 27, 26, 25, 24, 23, 22, 46, 45, 49, 50, 55, 56], "to": ["Waterfront City Docklands", "Bundoora RMIT"]}, "30": {"q": [30, 36, 35, 34, 33, 32, 31, 49, 50], "to": ["Central Pier Docklands", "St Vincent's Plaza"]}, "35": {"q": [56, 55, 50, 49, 31, 32, 33, 34, 35, 36, 30, 29, 28, 43, 42, 41, 40, 39, 38, 37, 54, 53, 52, 51, 50, 55, 56], "to": ["City Circle", null]}, "70": {"q": [42, 41, 40, 39, 38, 37, 54, 53, 52, 51, 50, 55, 56], "to": ["Waterfront City Docklands", "Wattle Park"]}, "75": {"q": [43, 42, 41, 40, 39, 38, 37, 54, 53, 52, 51, 50], "to": ["Central Pier Docklands", "Vermont South"]}};
 const lines=[[[450,15],[450,520]],[[600,440],[600,60],[450,60]],[[675,110],[675,520]],[[28,335],[28,380],[930,380]],[[300,310],[900,310]],[[110,170],[800,170],[870,110],[930,110]],[[900,110],[900,460]],[[25,110],[110,110],[110,420],[150,460],[930,460]],[[300,170],[300,525]]];
 
 const names=[['Swanston St',690,232],['Elizabeth St',502,262],['William St',464,242],['Spencer St',314,278],['Collins St',712,370],['Bourke St',790,300],['La Trobe St',500,160],['Flinders St',780,450],['Spring St',912,362],['Harbour Esplanade',126,274],['Docklands Dr',22,85],['Peel St',472,34],['Victoria St',530,48],['Nicholson St',912,190],
@@ -244,7 +330,7 @@ const on=(s,r)=>!r||s.routes.split(' ').includes(r);
 const rts=s=>(s.routes.includes(' ')?'Routes ':'Route ')+s.routes.split(' ').join(', ');
 const where=s=>s.near+(s.also?', '+s.also:'');
 const place=s=>{const p=el('p','lm'),i=mk('svg',{class:'ic',viewBox:'0 0 24 24','aria-hidden':'true'});i.append(mk('path',{d:IC[s.icon]}));p.append(i,el('span','',where(s)));return p};
-let cur=null,near=null,note='',hot='',part=1,tapped=null;
+let show1=null,cur=null,near=null,note='',hot='',part=1,tapped=null;
 
 // Map: one drawing, shown whole or cropped to the part that matters.
 const v=mk('svg',{id:'svg',role:'group','aria-label':'Schematic map of free tram stops, not to scale'});
@@ -261,16 +347,18 @@ const box=(b,crop)=>{v.setAttribute('viewBox',b.join(' '));v.classList.toggle('c
  v.querySelectorAll('.nm').forEach((e,i)=>{const n=names[i];e.classList.toggle('out',!(inn(n[1],n[2],3)&&inn(n[1]+n[0].length*7,n[2],0)))});
  v.querySelectorAll('.ln').forEach((e,i)=>e.classList.toggle('out',crop&&(lines[i].every(p=>p[0]>x+w)||lines[i].every(p=>p[0]<x))));
  pin.classList.toggle('out',!!near&&!inn(near[0].s.x,near[0].s.y,13))};
-v.addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(v.getScreenCTM().inverse());let b=null,m=34;S.filter(s=>on(s,hot)&&!s.n.classList.contains('out')).forEach(s=>{const d=Math.hypot(s.x-p.x,s.y-p.y);if(d<m){m=d;b=s}});if(b)tap(b)});
+v.addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(v.getScreenCTM().inverse());let b=null,m=34;S.filter(s=>(show1?show1.has(s.i):on(s,hot))&&!s.n.classList.contains('out')).forEach(s=>{const d=Math.hypot(s.x-p.x,s.y-p.y);if(d<m){m=d;b=s}});if(b)tap(b)});
 function tap(s){if(location.hash==='#map'){tapped=s;map()}else open(s)}
-function map(){$('mh').append(v);S.forEach(s=>s.n.classList.toggle('off',!on(s,hot)));
- const wide=innerWidth>=760;box(wide?[0,0,1000,540]:PARTS[part],!wide);mark(tapped);
- $('mt').textContent=hot?`Free stops on route ${hot}`:'Every free stop';
+function map(){$('mh').append(v);S.forEach(s=>s.n.classList.toggle('off',show1?!show1.has(s.i):!on(s,hot)));
+ let wide=innerWidth>=760;$('parts').hidden=!!show1;
+ if(show1&&!wide){const a=[...show1].map(i=>S[i]),x=a.map(s=>s.x),y=a.map(s=>s.y),c=[Math.min(...x)-45,Math.min(...y)-55,0,0];c[2]=Math.max(...x)+45-c[0];c[3]=Math.max(...y)+35-c[1];if(c[2]<230){c[0]-=(230-c[2])/2;c[2]=230}if(c[3]<230){c[1]-=(230-c[3])/2;c[3]=230}box(c,true)}
+ else box(wide?[0,0,1000,540]:PARTS[part],!wide);mark(tapped);if(show1)ends.forEach(i=>S[i].n.classList.add('on'));
+ $('mt').textContent=show1?'Your trip':hot?`Free stops on route ${hot}`:'Every free stop';
  document.querySelectorAll('#parts button').forEach((b,i)=>b.setAttribute('aria-pressed',i===part));
  const p=$('panel');p.replaceChildren();
  if(tapped){const h=el('p','',`Stop ${tapped.stop}, ${tapped.name}`),r=el('p','mut o',`${tapped.street}. ${rts(tapped)}`);p.append(h,place(tapped),r)}
  else{const k=el('p','key');[['','Free stop'],['e','Last free stop on some routes']].forEach(([c,t])=>{const s=el('span'),i=el('i',c);s.append(i,t);k.append(s)});p.append(el('p','','Tap a stop to see what it\'s near.'),k)}
- if(hot){const b=el('button','','Show all routes');b.type='button';b.style.cssText='text-decoration:underline;height:32px';b.onclick=()=>{hot='';tapped=null;map()};if(!tapped)p.lastChild.remove(),p.append(b)}}
+ if(hot||show1){const b=el('button','','Show all stops');b.type='button';b.style.cssText='text-decoration:underline;height:32px';b.onclick=()=>{hot='';show1=null;tapped=null;map()};if(!tapped)p.lastChild.remove(),p.append(b)}}
 document.querySelectorAll('#parts button').forEach((b,i)=>b.onclick=()=>{part=i;tapped=null;map()});
 
 // One stop per screen.
@@ -296,7 +384,7 @@ const turn=d=>{if($('q').value.trim())pi+=d;else si=(si+d+K.length)%K.length;sto
 $('sp').onclick=()=>turn(-1);$('sn').onclick=()=>turn(1);$('street').onchange=e=>{$('q').value='';si=+e.target.value;stops()};$('q').oninput=()=>{pi=0;stops()};
 
 // One route per screen.
-let ri=0;R.forEach((r,i)=>{$('route').add(new Option('Route '+r.route,i));$('rt').add(new Option('route '+r.route,r.route))});
+let ri=0;R.forEach((r,i)=>$('route').add(new Option('Route '+r.route,i)));
 function routes(){const r=R[ri],n=S.filter(s=>on(s,r.route)).length,all=r.end_a===r.end_b;$('route').value=ri;
  $('rs').textContent=all?'Free the whole way round.':'Free between these two stops.';
  const end=t=>{const term=t.includes(' (terminus)'),m=t.replace(' (terminus)','').match(/^(Stop [^,]+), (.*)$/),d=el('div','end'+(term?'':' e')),x=el('div','',m[2]);x.append(el('small','',m[1]+(term?', end of the line':', last free stop')));d.append(el('i'),x);return d};
@@ -308,23 +396,91 @@ $('rm').onclick=()=>{hot=R[ri].route;tapped=null;const c=PARTS.map(b=>S.filter(s
 
 // Nearest stop: worked out on this device only.
 const say=m=>{$('msg').textContent=m;$('lt').textContent='Find my nearest stop';$('loc').disabled=false};
-function found(p){const a=p.coords.latitude,o=p.coords.longitude,k=Math.PI/180,r=$('rt').value;
- near=S.filter(s=>s.lat&&on(s,r)).map(s=>({s,d:6371000*Math.hypot((s.lat-a)*k,(s.lon-o)*k*Math.cos(a*k))})).sort((x,y)=>x.d-y.d);
+function found(p){const a=p.coords.latitude,o=p.coords.longitude,k=Math.PI/180;
+ near=S.filter(s=>s.lat).map(s=>({s,d:6371000*Math.hypot((s.lat-a)*k,(s.lon-o)*k*Math.cos(a*k))})).sort((x,y)=>x.d-y.d);
  const d=near[0].d;note=d>1500?`You're ${far(d)} away, outside the free zone.`:p.coords.accuracy>150?`${far(d).replace('a','A')} away, but your location is only accurate to ${far(p.coords.accuracy)}.`:'';
  say('Your location stays on your device.');cur=near[0].s;const x=cur.x;part=x<272?0:x<640?1:2;tapped=cur;location.hash==='#stop'?stop():location.hash='stop'}
 $('loc').onclick=()=>{if(!navigator.geolocation)return say("This browser can't share your location.");
  $('loc').disabled=true;$('lt').textContent='Finding you…';
  navigator.geolocation.getCurrentPosition(found,e=>say(e.code===1?'Location is blocked. Allow it for this site in your browser settings, then try again.':"Couldn't get your location. Try again with a clearer view of the sky."),{enableHighAccuracy:true,timeout:15000,maximumAge:15000})};
 
+// Trip finder: landmark to landmark, or from where you are.
+let from=null,to=null,side='to',pgn=0,cat='',me=null,plan=null,ends=[];
+const mname=x=>x===null?'':M[x].name;
+function go(){$('gfv').textContent=from===null?'My location':mname(from);$('gtv').textContent=to===null?'Choose a landmark':mname(to);$('gtv').className=to===null?'no':''}
+const pickFor=s=>{side=s;pgn=0;cat='';$('pq').value='';location.hash='pick'};
+$('gf').onclick=()=>pickFor('from');$('gt').onclick=()=>pickFor('to');
+$('gx').onclick=()=>{if(to===null)return;if(from===null){from=to;to=null}else[from,to]=[to,from];$('gm').textContent='';go()};
+function pick(){$('pt').textContent=side==='to'?'Going to':'Starting from';const q=$('pq').value.trim().toLowerCase(),L=$('pl');
+ document.querySelectorAll('#pc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));
+ let a=M.map((m,i)=>({m,i})).filter(({m,i})=>(!cat||cat.split(' ').includes(m.icon))&&m.name.toLowerCase().includes(q)&&i!==(side==='to'?from:to));
+ if(side==='from'&&!q&&!cat)a.unshift({m:{name:'My location',icon:'pin'},i:null});
+ const n=Math.max(3,Math.floor(L.clientHeight/48)),c=Math.max(1,Math.ceil(a.length/n));pgn=(pgn+c)%c;
+ $('pf').textContent=a.length?`Page ${pgn+1} of ${c}`:'No landmark matches. Try a nearby street in Stops.';
+ $('pp').hidden=$('pn').hidden=c<2;
+ L.replaceChildren(...a.slice(pgn*n,pgn*n+n).map(({m,i})=>{const l=el('li'),b=el('button'),s=mk('svg',{class:'ic',viewBox:'0 0 24 24','aria-hidden':'true'});b.type='button';s.append(mk('path',{d:m.icon==='pin'?'M12 22s7.5-7.6 7.5-12.7a7.5 7.5 0 0 0-15 0C4.5 14.4 12 22 12 22zM12 11.900a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.200z':IC[m.icon]}));b.append(s,el('span','',m.name));
+  b.onclick=()=>{if(side==='to')to=i;else from=i;$('gm').textContent='';location.hash='go'};l.append(b);return l}))}
+$('pp').onclick=()=>{pgn--;pick()};$('pn').onclick=()=>{pgn++;pick()};$('pq').oninput=()=>{pgn=0;pick()};
+document.querySelectorAll('#pc button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;pgn=0;pick()});
+
+const metres=(a,b)=>{const k=Math.PI/180;return 6371000*Math.hypot((a.lat-b.lat)*k,(a.lon-b.lon)*k*Math.cos(a.lat*k))};
+const WALK=1.3/80,RIDE=1/230,WAIT=5; // minutes per metre on foot (with corners), per metre by tram, and per boarding
+// Every direct ride: for each route and direction, each pair of stops in order.
+const rides=[];for(const r in T)if(r!=='35')[0,1].forEach(d=>{const t=T[r];if(!t.to[d])return;const q=d?[...t.q].reverse():t.q;
+ q.forEach((a,i)=>{let m=0;for(let k=i+1;k<q.length&&q[k]!==a;k++){m+=metres(S[q[k-1]],S[q[k]]);rides.push({r,a,b:q[k],next:q[i+1],path:q.slice(i,k+1),sign:t.to[d],c:WAIT+m*RIDE+(k-i)*.4})}})});
+const byA=new Map();rides.forEach(x=>{byA.has(x.a)||byA.set(x.a,[]);byA.get(x.a).push(x)});
+function solve(start,goal){ // start/goal: Map of stop index -> minutes on foot
+ let best=null;const keep=(c,legs)=>{if(!best||c<best.c-1e-9)best={c,legs}};
+ start.forEach((w,a)=>(byA.get(a)||[]).forEach(x=>{const c=w+x.c;if(goal.has(x.b))keep(c+goal.get(x.b),[x]);if(best&&c>best.c)return;
+  S.forEach((s,i)=>{if(!s.lat)return;const g=i===x.b?0:metres(S[x.b],s)*WALK;if(g>3.5)return;(byA.get(i)||[]).forEach(y=>{if(y.r!==x.r&&goal.has(y.b))keep(c+g+3+y.c+goal.get(y.b),[x,y])})})}));
+ return best}
+const at=m=>new Map(M[m].at.map(([i,k])=>[i,k?3:1]));
+// Stops a short walk further on, so nobody rides one stop just to change trams.
+const reach=(m,max)=>{const o=new Map(m);m.forEach((w,i)=>S.forEach((s,j)=>{if(!s.lat)return;const c=w+metres(S[i],s)*WALK*1.15;if(c<=w+max&&!(o.get(j)<=c))o.set(j,c)}));return o};
+const gap=(m,i)=>at(m).has(i)?0:Math.min(...[...at(m).keys()].map(j=>metres(S[j],S[i])));
+function work(){const goal=at(to);let start,foot;
+ if(from===null){start=new Map();S.forEach((s,i)=>{if(s.lat){const w=metres(me,s)*WALK;if(w<=20)start.set(i,w)}});foot=Math.min(...[...goal].map(([i,w])=>metres(me,S[i])*WALK+w-1))}
+ else{start=at(from);foot=Math.min(...[...start].flatMap(([i,w])=>[...goal].map(([j,u])=>metres(S[i],S[j])*WALK+w+u-2)))}
+ plan=solve(from===null?start:reach(start,6),reach(goal,5))||{c:99,legs:null};plan.foot=Math.max(1,foot);const l=plan.legs;plan.board=!l?0:from===null?metres(me,S[l[0].a]):gap(from,l[0].a);plan.quick=!l||foot<=Math.max(6,plan.c-2)&&foot<=12}
+// Other routes that make the same hop, so any of them will do.
+const same=x=>[...new Set(rides.filter(y=>y.a===x.a&&y.b===x.b&&y.path.length<=x.path.length+1).map(y=>y.r))].sort((p,q)=>p-q);
+const call=(a,x)=>a.length>4?`any ${S[x.a].street} tram`:(a.length>1?'':'')+list(a);
+const list=a=>a.length>1?a.slice(0,-1).join(', ')+' or '+a[a.length-1]:a[0];
+const way=x=>{const a=S[x.a],b=S[x.next],k=Math.cos(a.lat*Math.PI/180),n=b.lat-a.lat,e=(b.lon-a.lon)*k;return Math.abs(n)>Math.abs(e)?(n>0?'north':'south'):(e>0?'east':'west')};
+function trip(){if(!plan)return location.replace('#go');const L=$('tl'),A=$('ta'),g=plan.legs||[],a=g.length?same(g[0]):[];L.replaceChildren();A.replaceChildren();
+ $('tk').textContent=`${from===null?'My location':mname(from)} to ${mname(to)}`;
+ const btn=(t,f)=>{const b=el('button','pill',t);b.type='button';b.onclick=f;A.append(b)};
+ if(plan.quick){$('tt').textContent=`Walk, it's about ${Math.max(2,Math.round(plan.foot))} min`;L.append(el('p','','That is likely quicker than waiting for a tram.'));
+  if(g.length)btn('Show the tram anyway',()=>{plan.quick=false;trip()});return}
+ $('tt').textContent=g.length>1?`${a.length>4?'A':'Tram '}${call(a,g[0]).replace(/^a/,'')}, then ${call(same(g[1]),g[1])}`:`Take ${a.length>4?'':'tram '}${call(a,g[0])}`;
+ const row=(c,t,s)=>{const d=el('div','leg '+c),x=el('div','',t);if(s)x.append(el('small',c?'':'o',s));d.append(el('i'),x);L.append(d)};
+ const stopAt=s=>`Stop ${s.stop}, ${s.name}`;
+ if(plan.board>60)row('walk',`Walk ${far(plan.board)} to the stop`);
+ g.forEach((x,i)=>{const s=S[x.a],e=S[x.b],r=same(x),signs=[...new Set(rides.filter(y=>y.a===x.a&&y.b===x.b&&r.includes(y.r)).map(y=>y.sign))],n=x.path.length-1;
+  if(!i||x.a!==g[0].b)row('',stopAt(s),`On ${s.street}, near ${s.near}`);
+  row('ride',(r.length>4?`Tram ${list(r)}. `:'')+(signs.length===1?`Marked ${signs[0]}, heading ${way(x)}`:`Heading ${way(x)}`)+`. ${n} ${n===1?'stop':'stops'}.`);
+  if(i<g.length-1){const m=metres(e,S[g[1].a]);row(m<20?'':'walk',`Change at stop ${e.stop}, ${e.name}`,m<20?'Same stop, next tram':'');if(m>=20)L.lastChild.lastChild.append(el('small','',`Walk ${far(m)} to the next stop`))}
+  else {const w=gap(to,x.b);row('last',stopAt(e),w>60?`Get off, then walk ${far(w)} to ${mname(to)}`:`Get off here for ${mname(to)}`)}});
+ btn('Show on map',()=>{show1=new Set(g.flatMap(x=>x.path));ends=[g[0].a,g[g.length-1].b];tapped=null;near=null;hot='';keep=true;location.hash='map'});
+ btn('Return trip',()=>{if(from===null){$('gm').textContent='Pick where you want to go back to.';from=to;to=null;location.hash='go'}else{[from,to]=[to,from];work();trip()}})}
+$('gg').onclick=()=>{const m=$('gm'),b=$('gg');m.textContent='';if(to===null)return pickFor('to');
+ if(from===to)return m.textContent='Pick two different places.';
+ if(from!==null){work();location.hash='trip';return}
+ if(!navigator.geolocation)return m.textContent="This browser can't share your location. Pick a starting landmark instead.";
+ b.disabled=true;b.textContent='Finding you…';const done=t=>{b.disabled=false;b.textContent='Find my tram';if(t)m.textContent=t};
+ navigator.geolocation.getCurrentPosition(p=>{me={lat:p.coords.latitude,lon:p.coords.longitude};const d=Math.min(...S.filter(s=>s.lat).map(s=>metres(me,s)));
+  if(d>1000)return done(`You're ${far(d)} from the free zone. Pick a starting landmark instead.`);done();work();location.hash='trip'},
+  e=>done(e.code===1?'Location is blocked. Pick a starting landmark instead.':"Couldn't get your location. Pick a starting landmark instead."),{enableHighAccuracy:true,timeout:15000,maximumAge:15000})};
+
 // Screens
-const V={near(){},map,stops,routes,stop,info(){}};
-function show(){let h=location.hash.slice(1);if(!V[h])h='near';if(h==='map'&&!keep)hot='';keep=false;
+const V={go,pick,trip,near(){},map,stops,routes,stop,info(){}};
+function show(){let h=location.hash.slice(1);if(!V[h])h='go';if(h==='map'&&!keep){hot='';show1=null}keep=false;
  document.querySelectorAll('.v').forEach(e=>e.hidden=e.id!==h);
- document.querySelectorAll('nav a').forEach(a=>{const c=a.hash.slice(1)===(h==='stop'?(near?'near':'stops'):h);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.querySelectorAll('nav a').forEach(a=>{const c=a.hash.slice(1)===({stop:near?'near':'stops',routes:'info',pick:'go',trip:'go'}[h]||h);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  document.querySelector('main').scrollTop=0;V[h]()}
 addEventListener('hashchange',show);addEventListener('resize',()=>{keep=true;const h=location.hash.slice(1);if(V[h])V[h]();keep=false});
 // Swipe or arrow keys turn the page on the paged screens.
-const flip=d=>{const h=location.hash;if(h==='#stops')turn(d);else if(h==='#routes')step(d);else if(h==='#map'&&innerWidth<760){part=(part+d+3)%3;tapped=null;map()}};
+const flip=d=>{const h=location.hash;if(h==='#stops')turn(d);else if(h==='#pick'){pgn+=d;pick()}else if(h==='#routes')step(d);else if(h==='#map'&&innerWidth<760){part=(part+d+3)%3;tapped=null;map()}};
 let x0,y0;const m=document.querySelector('main');m.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
 m.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x0;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(t.clientY-y0))flip(dx<0?1:-1)},{passive:true});
 addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')flip(1);if(e.key==='ArrowLeft')flip(-1)});
