@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Melbourne free tram stops</title>
-<meta name="description" content="Map and list of every tram stop in Melbourne's Free Tram Zone, with its nearest landmark or shopping centre, its routes and where free travel ends.">
+<meta name="description" content="Find the nearest free tram stop in Melbourne's Free Tram Zone, with its closest landmark, its routes and where free travel ends.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#121212" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='white'/%3E%3Cpath d='M2 16h28' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='7' fill='white' stroke='%23d3321d' stroke-width='2.5'/%3E%3C/svg%3E">
@@ -14,93 +14,133 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
-body.open{padding-bottom:calc(300px + env(safe-area-inset-bottom))}
-.w{max-width:1100px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right))}
-.top{padding-top:calc(32px + env(safe-area-inset-top));padding-bottom:12px}
-h1{font-size:clamp(28px,7vw,40px);font-weight:300;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
-h2{font-size:22px;font-weight:400;margin:44px 0 6px}
-h3{font-size:16px;font-weight:600;margin:28px 0 6px}
-p{margin:0 0 8px;max-width:62ch}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+/* Each screen fits. It can scroll only if the reader enlarges the text. */
+main{flex:1;min-height:0;display:flex;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left))}
+.v{flex:1;display:flex;flex-direction:column;max-width:1000px;margin:0 auto;min-height:0}
+h1,h1 select{font-size:clamp(25px,7vw,36px);font-weight:300;line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
 .mut{color:var(--mut);font-size:15px}
 a{color:inherit;text-underline-offset:3px}
-.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.bar{position:sticky;top:0;z-index:3;background:var(--bg);padding-block:8px}
-.bar .w{display:grid;grid-template-columns:1fr 8.2em;gap:20px}
-input,select,button{font:inherit;font-size:16px;height:46px;border:1px solid var(--ink);border-radius:23px;background:var(--bg);color:var(--ink);padding:0 16px;width:100%}
-.bar input,.bar select{border-width:0 0 1px;border-radius:0;padding:0}
-input::placeholder{color:var(--mut);opacity:1}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+button,input,select{font:inherit;color:var(--ink);background:var(--bg);border:0;border-radius:0;padding:0}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-.near{padding-top:12px}
-.near button{display:flex;align-items:center;justify-content:center;gap:10px;height:50px;border-radius:25px;max-width:420px}
-.near button .ic{stroke:var(--red);width:20px;height:20px}
-.near button:disabled{color:var(--mut)}
-.near p{margin:8px 0 0;font-size:15px}
-.near p:empty{display:none}
-.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mut);padding-block:16px 12px}
-.key i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid var(--ink);margin-right:7px;vertical-align:-1px}
-.key .e{background:var(--ink)}
-.jump{display:none;gap:24px;padding-bottom:4px}
-.jump button{width:auto;height:44px;border:0;border-radius:0;padding:0;font-size:15px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
-.map{border-bottom:1px solid var(--line);padding-bottom:16px}
-.scr{overflow-x:auto;-webkit-overflow-scrolling:touch}
-#svg{display:block;width:100%;height:auto;max-width:1100px;margin:auto;fill:var(--ink)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.pill{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;width:100%;max-width:420px;border:1px solid var(--ink);border-radius:25px;padding:0 20px;flex:none}
+.pill .ic{stroke:var(--red)}.pill:disabled{color:var(--mut)}
+nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);padding:0 max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left))}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:56px;font-size:13px;text-decoration:none;color:var(--mut);border-top:2px solid transparent;margin-top:-1px}
+nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
+/* near */
+#near{justify-content:center;gap:20px}
+#near .art{width:100%;max-width:420px;height:auto;max-height:26vh}
+#near label{display:flex;gap:10px;align-items:center;color:var(--mut)}
+#near select{height:44px;border-bottom:1px solid var(--ink)}
+/* map */
+.host{flex:1;min-height:0;position:relative}
+#svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--ink)}
 #svg .ln{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round}
 #svg .nm{fill:var(--mut);font-size:13px}
+#svg:not(.crop) .xt{display:none}
 .st{cursor:pointer}.st:focus{outline:none}
 .st circle{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
-.st text{text-anchor:middle;font-size:13px;fill:var(--ink)}
-.st .sm{font-size:11px}
+.st text{text-anchor:middle;font-size:14px;fill:var(--ink)}.st .sm{font-size:11.5px}
 .st.e circle{fill:var(--ink)}.st.e text{fill:var(--bg)}
 .st.on circle,.st:focus-visible circle{stroke:var(--red);stroke-width:3}
-.off{opacity:.15}
+.off{opacity:.13}.out{display:none}
 #pin{pointer-events:none}
-#pin path{fill:var(--bg);stroke:var(--red);stroke-width:2}
-#pin circle{fill:none;stroke:var(--red);stroke-width:2}
-@media(prefers-reduced-motion:no-preference){#pin .drop{animation:drop .45s ease-out}@keyframes drop{from{transform:translateY(-30px);opacity:0}}}
-.sheet{position:fixed;z-index:5;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--ink);padding:18px max(20px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
-.sheet>div{max-width:680px;margin:auto;position:relative;padding-right:52px}
-.sheet strong{display:block;font-size:19px;font-weight:500;line-height:1.3;margin-bottom:6px}
-.sheet p{margin:0 0 4px}
-.sheet p:empty{display:none}
-.lm{display:flex;gap:8px;align-items:flex-start}
-.lm .ic{margin-top:2px}
-.sheet .lm .ic{margin-top:3px}
-.also{display:block;font-size:14px}
-.sheet button{position:absolute;right:-8px;top:-8px;width:44px;height:44px;border:0;padding:0;display:grid;place-items:center}
-.grid{columns:320px;column-gap:56px}
-.grp{break-inside:avoid;padding-bottom:4px}
-.grp ul{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;width:100%;height:auto;min-height:56px;padding:10px 0;border:0;border-radius:0;background:linear-gradient(var(--line),var(--line)) 19.5px 0/1px 100% no-repeat;text-align:left;line-height:1.35}
-li:first-child .row{background-position:19.5px 100%;background-size:1px calc(100% - 24px)}
-li:last-child .row{background-size:1px 24px}
-li:only-child .row{background:none}
-.row b{width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);background:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:400}
+#pin path{fill:var(--bg);stroke:var(--red);stroke-width:2}#pin circle{fill:none;stroke:var(--red);stroke-width:2}
+.tabs{display:flex;gap:22px;flex:none}
+.tabs button{height:44px;font-size:15px;color:var(--mut);border-bottom:1px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+@media(min-width:760px){#parts{display:none}}
+#panel{flex:none;height:98px;border-top:1px solid var(--line);padding-top:8px;overflow:hidden}
+#panel>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mut)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid var(--ink);margin-right:7px;vertical-align:-1px}.key .e{background:var(--ink)}
+.lm{display:flex;gap:8px;align-items:center}.lm span{overflow:hidden;text-overflow:ellipsis}
+/* paged screens */
+.head{display:grid;grid-template-columns:1fr 44px 44px;align-items:center;flex:none;gap:4px}
+.head button{width:44px;height:44px;display:grid;place-items:center}
+.head select{appearance:none;-webkit-appearance:none;width:100%;height:46px;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(20px,6.4vw,34px);padding-right:26px;background:linear-gradient(45deg,transparent 50%,var(--mut) 50%) right 11px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--mut) 50%) right 5px center/6px 6px no-repeat}
+#q{height:44px;width:100%;border-bottom:1px solid var(--ink);flex:none;border-radius:0;-webkit-appearance:none}
+#q::placeholder{color:var(--mut);opacity:1}
+#list{list-style:none;margin:6px 0 0;padding:0;flex:1;min-height:0;display:flex;flex-direction:column}
+#list li{flex:0 1 82px;min-height:50px;display:flex}
+.row{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:center;width:100%;text-align:left;line-height:1.3}
+#list:not(.found) li{background:linear-gradient(var(--line),var(--line)) 18.5px 0/1px 100% no-repeat}
+#list:not(.found) li:first-child{background-position:18.5px 100%;background-size:1px 50%}#list:not(.found) li:last-child{background-size:1px 50%}#list:not(.found) li:only-child{background:none}
+.row{background:none}
+.row b{width:38px;height:38px;border-radius:50%;border:1px solid var(--ink);background:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:400}
 .row.e b{background:var(--ink);color:var(--bg)}
-.row .lm{font-size:15px;margin-top:3px}
-.row small{display:block;color:var(--mut);font-size:14px;margin-top:3px}
-.rt{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:0 56px}
-.rt li{display:grid;grid-template-columns:48px 1fr;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
-.rt b{font-size:22px;font-weight:300;line-height:1.2}
-.rt span{display:block}
-@media(max-width:760px){.jump{display:flex}#svg{width:960px;max-width:none}}
+.row span span,.row .t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t+span{color:var(--mut);font-size:14px}
+/* route */
+.line{flex:1;min-height:0;max-height:380px;display:grid;grid-template-rows:auto 1fr auto;margin:12px 0}
+.end{display:grid;grid-template-columns:38px 1fr;gap:16px;align-items:center;font-size:19px;line-height:1.25}
+.end i{width:22px;height:22px;border-radius:50%;border:1.4px solid var(--ink);margin-left:8px}.end.e i{background:var(--ink)}
+.end small{display:block;font-size:14px;color:var(--mut)}
+.mid{margin-left:18.5px;border-left:1.4px solid var(--ink);padding-left:35px;display:flex;flex-direction:column;justify-content:center;color:var(--mut)}
+/* stop */
+#stop h1{margin-bottom:6px}
+#stop .host{border-block:1px solid var(--line);margin:12px 0;max-height:420px}
+.facts{display:grid;gap:5px;flex:none}
+.facts .lm{font-size:17px}
+/* info */
+#info{justify-content:center;gap:clamp(12px,3vh,26px)}
+#info ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(10px,2.2vh,20px)}
+#info li{display:grid;grid-template-columns:24px 1fr;gap:14px;align-items:start;max-width:60ch}
+#info .fine{font-size:13px;color:var(--mut);max-width:70ch}
+@media(max-height:480px){#list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-content:start}#list li{background:none!important}#panel{height:52px}#panel .o{display:none}#near .art{display:none}}
+@media(max-height:600px){#info li{font-size:15px}#info .fine{font-size:12.5px;line-height:1.35}#info,#near{gap:12px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="w"><h1>Where Melbourne trams are free</h1>
-<p>62 stops on 22 routes. Travel only between them and you don't need a myki. Riding past a filled-in stop? Touch on first.</p></div></header>
-<div class="bar"><div class="w"><input id="q" type="search" aria-label="Search stop, street or landmark" placeholder="Stop, street, landmark" autocomplete="off"><select id="rt" aria-label="Tram route"><option value="">All routes</option></select></div></div>
 <main>
-<section class="map" id="map" aria-label="Map"><div class="w"><div class="near"><button type="button" id="loc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7.5-7.6 7.5-12.7a7.5 7.5 0 0 0-15 0C4.5 14.4 12 22 12 22z"/><circle cx="12" cy="9.3" r="2.6"/></svg><span id="lt">Find my nearest stop</span></button><p id="lm" role="status"></p></div><div class="key"><span><i></i>Free stop</span><span><i class="e"></i>Last free stop on some routes</span><span>Not to scale</span></div>
-<div class="jump"><button type="button" data-x="0">Docklands</button><button type="button" data-x="1">City centre</button></div></div>
-<div class="scr" id="scr"><svg id="svg" viewBox="0 0 1000 540" role="group" aria-label="Schematic map of free tram stops. Every stop is also in the list below."></svg></div></section>
-<div class="w">
-<section><h2>All stops by street</h2><p class="mut" id="count" aria-live="polite"></p><div class="grid" id="list"></div></section>
-<section><h2>Where each route stops being free</h2><p class="mut">You ride free between these two stops. Nothing is charged beyond a terminus, because the line ends there.</p><ul class="rt" id="routes"></ul></section>
-<section><h2>About this page</h2><p class="mut">An unofficial guide compiled in December 2026. Zone limits come from the state's published ticketing conditions (December 2019 table); stop names come from public maps and stop lists. Landmarks and shopping centres are the best-known places close to each stop, picked by hand. The nearest-stop finder uses stop positions that are part published and part worked out from the street grid, so distances are approximate and straight-line. Your location stays on your device: this page never sends or saves it. Stops can close or move, so follow the signs at the stop.</p><p><a href="https://transport.vic.gov.au/plan-a-journey/network-maps/melbourne-public-transport-maps">Official Free Tram Zone map</a></p></section>
-</div></main>
-<aside class="sheet" id="sheet" hidden aria-live="polite"><div><strong id="sn"></strong><p class="lm" id="sl"></p><p id="sr"></p><p class="mut" id="sx"></p><p id="sd"></p><button type="button" id="cl" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div></aside>
+<section class="v" id="near">
+<svg class="art ic" viewBox="0 0 300 120" aria-hidden="true"><path d="M0 112h300M60 100h180M66 34h168a12 12 0 0 1 12 12v42a12 12 0 0 1-12 12H66a12 12 0 0 1-12-12V46a12 12 0 0 1 12-12zM54 74h192M70 46h26v28H70zM106 46h26v28h-26zM142 46h16v54h-16zM168 46h26v28h-26zM204 46h26v28h-26zM120 34l30-24 30 24M128 10h44"/><circle cx="92" cy="106" r="6"/><circle cx="208" cy="106" r="6"/></svg>
+<h1>Where's my nearest free tram stop?</h1>
+<button type="button" class="pill" id="loc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7.5-7.6 7.5-12.7a7.5 7.5 0 0 0-15 0C4.5 14.4 12 22 12 22z"/><circle cx="12" cy="9.3" r="2.6"/></svg><span id="lt">Find my nearest stop</span></button>
+<label>On <select id="rt"><option value="">any route</option></select></label>
+<p id="msg" class="mut" role="status">Your location stays on your device.</p>
+</section>
+<section class="v" id="map" hidden>
+<h1 id="mt">Every free stop</h1>
+<div class="tabs" id="parts"><button type="button" data-p="0">Docklands</button><button type="button" data-p="1">City west</button><button type="button" data-p="2">City east</button></div>
+<div class="host" id="mh"></div>
+<div id="panel" aria-live="polite"></div>
+</section>
+<section class="v" id="stops" hidden>
+<div class="head"><h1><select id="street" aria-label="Street"></select></h1><button type="button" id="sp" aria-label="Previous"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="sn" aria-label="Next"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<input id="q" type="search" placeholder="Search landmark or street" aria-label="Search landmark, street or stop" autocomplete="off">
+<ul id="list"></ul>
+<p class="mut" id="pg" aria-live="polite"></p>
+</section>
+<section class="v" id="routes" hidden>
+<div class="head"><h1><select id="route" aria-label="Route"></select></h1><button type="button" id="rp" aria-label="Previous route"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="rn" aria-label="Next route"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<p id="rs"></p>
+<div class="line" id="rl" aria-live="polite"></div>
+<button type="button" class="pill" id="rm">Show on map</button>
+</section>
+<section class="v" id="stop" hidden>
+<p class="mut" id="k"></p><h1 id="st"></h1><div class="facts" id="facts"></div><div class="host" id="sh"></div><div id="act"></div>
+</section>
+<section class="v" id="info" hidden>
+<h1>Stay in the zone, pay nothing</h1>
+<ol><li><i class="key"><i></i></i><span>Ride only between free stops and you don't need a myki.</span></li>
+<li><i class="key"><i class="e"></i></i><span>Going past a filled-in stop? On some routes that's the last free one, so touch on before you ride.</span></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19zM12 10v4.500M12 17.300v.01"/></svg><span>Stops can close or move. Follow the signs at the stop.</span></li></ol>
+<p class="fine">Unofficial guide, December 2026. Zone limits are from the state's December 2019 table. Stop names are from public maps and lists. Landmarks were picked by hand. Distances are approximate, in a straight line. <a href="https://transport.vic.gov.au/plan-a-journey/network-maps/melbourne-public-transport-maps">Official map</a></p>
+</section>
+</main>
+<nav aria-label="Screens">
+<a href="#near"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7.5-7.6 7.5-12.700a7.5 7.5 0 0 0-15 0C4.5 14.4 12 22 12 22z"/><circle cx="12" cy="9.3" r="2.6"/></svg>Nearest</a>
+<a href="#map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18M8 3v18M16 3v18"/></svg>Map</a>
+<a href="#stops"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18M11 6h9M11 12h9M11 18h9"/></svg>Stops</a>
+<a href="#routes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h7a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h7"/></svg>Routes</a>
+<a href="#info"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>Rules</a>
+</nav>
 <script>
 {
 const S=[
@@ -192,58 +232,103 @@ const R=[
 {"route": "109", "streets": "Collins St, Spencer St", "end_a": "Stop 8, Spring St", "end_b": "Stop 124, Batman Park"}
 ];
 const lines=[[[450,15],[450,520]],[[600,440],[600,60],[450,60]],[[675,110],[675,520]],[[28,335],[28,380],[930,380]],[[300,310],[900,310]],[[110,170],[800,170],[870,110],[930,110]],[[900,110],[900,460]],[[25,110],[110,110],[110,420],[150,460],[930,460]],[[300,170],[300,525]]];
-const names=[['Swanston St',690,232],['Elizabeth St',502,262],['William St',464,242],['Spencer St',314,278],['Collins St',712,370],['Bourke St',790,300],['La Trobe St',500,160],['Flinders St',780,450],['Spring St',912,362],['Harbour Esplanade',126,274],['Docklands Dr',22,85],['Peel St',472,34],['Victoria St',530,48],['Nicholson St',912,190]];
+
+const names=[['Swanston St',690,232],['Elizabeth St',502,262],['William St',464,242],['Spencer St',314,278],['Collins St',712,370],['Bourke St',790,300],['La Trobe St',500,160],['Flinders St',780,450],['Spring St',912,362],['Harbour Esplanade',126,274],['Docklands Dr',22,85],['Peel St',472,34],['Victoria St',530,48],['Nicholson St',912,190],
+['Collins St',362,370,1],['Bourke St',345,300,1],['Flinders St',397,450,1],['La Trobe St',700,160,1],['La Trobe St',222,160,1],['Collins St',192,408,1],['Flinders St',208,450,1]];
+const IC={shop:'M5 8h14l1 13H4zM8.5 8V6.5a3.5 3.5 0 0 1 7 0V8',train:'M6 4h12v13H6zM6 11h12M9 17l-3 4M15 17l3 4M9 14h.01M15 14h.01',book:'M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14',civic:'M3 9l9-5 9 5zM5.5 9v9M10 9v9M14 9v9M18.5 9v9M3 21h18M4 18h16',park:'M12 21v-9M12 16l3-2.5M12 3a6 6 0 0 0-5 9.300A4 4 0 0 0 9 16h6a4 4 0 0 0 2-3.700A6 6 0 0 0 12 3zM8 21h8',stadium:'M3 9c0-2 4-3.5 9-3.5S21 7 21 9s-4 3.5-9 3.5S3 11 3 9zM3 9v6c0 2 4 3.5 9 3.5s9-1.5 9-3.5V9M8 12.200v6M16 12.200v6',water:'M3 8c2 0 2 1.5 4.5 1.5S10 8 12 8s2 1.5 4.5 1.5S19 8 21 8M3 13c2 0 2 1.5 4.5 1.5S10 13 12 13s2 1.5 4.5 1.5S19 13 21 13M3 18c2 0 2 1.5 4.5 1.5S10 18 12 18s2 1.5 4.5 1.5S19 18 21 18',food:'M4 11h16a8 8 0 0 1-16 0zM8 21h8M9 7c0-2 1.5-2 1.5-4M13.5 7c0-2 1.5-2 1.5-4'};
 const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
 const mk=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;return e};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-let sel=null,near=null;
 const far=d=>d<1000?`about ${Math.max(10,Math.round(d/10)*10)} m`:`about ${(d/1000).toFixed(1)} km`;
-const ok=s=>{const r=$('rt').value,q=$('q').value.trim().toLowerCase();return(!r||s.routes.split(' ').includes(r))&&(!q||('stop '+[s.stop,s.name,s.street,s.area,s.near,s.also].join(' ')).toLowerCase().includes(q))};
-const IC={shop:'M5 8h14l1 13H4zM8.5 8V6.5a3.5 3.5 0 0 1 7 0V8',train:'M6 4h12v13H6zM6 11h12M9 17l-3 4M15 17l3 4M9 14h.01M15 14h.01',book:'M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14',civic:'M3 9l9-5 9 5zM5.5 9v9M10 9v9M14 9v9M18.5 9v9M3 21h18M4 18h16',park:'M12 21v-9M12 16l3-2.5M12 3a6 6 0 0 0-5 9.300A4 4 0 0 0 9 16h6a4 4 0 0 0 2-3.700A6 6 0 0 0 12 3zM8 21h8',stadium:'M3 9c0-2 4-3.5 9-3.5S21 7 21 9s-4 3.5-9 3.5S3 11 3 9zM3 9v6c0 2 4 3.5 9 3.5s9-1.5 9-3.5V9M8 12.200v6M16 12.200v6',water:'M3 8c2 0 2 1.5 4.5 1.5S10 8 12 8s2 1.5 4.5 1.5S19 8 21 8M3 13c2 0 2 1.5 4.5 1.5S10 13 12 13s2 1.5 4.5 1.5S19 13 21 13M3 18c2 0 2 1.5 4.5 1.5S10 18 12 18s2 1.5 4.5 1.5S19 18 21 18',food:'M4 11h16a8 8 0 0 1-16 0zM8 21h8M9 7c0-2 1.5-2 1.5-4M13.5 7c0-2 1.5-2 1.5-4'};
-const place=s=>{const i=mk('svg',{class:'ic',viewBox:'0 0 24 24','aria-hidden':'true'});i.append(mk('path',{d:IC[s.icon]}));return[i,el('span','',s.near+(s.also?', '+s.also:''))]};
-const v=$('svg');
+const on=(s,r)=>!r||s.routes.split(' ').includes(r);
+const rts=s=>(s.routes.includes(' ')?'Routes ':'Route ')+s.routes.split(' ').join(', ');
+const where=s=>s.near+(s.also?', '+s.also:'');
+const place=s=>{const p=el('p','lm'),i=mk('svg',{class:'ic',viewBox:'0 0 24 24','aria-hidden':'true'});i.append(mk('path',{d:IC[s.icon]}));p.append(i,el('span','',where(s)));return p};
+let cur=null,near=null,note='',hot='',part=1,tapped=null;
+
+// Map: one drawing, shown whole or cropped to the part that matters.
+const v=mk('svg',{id:'svg',role:'group','aria-label':'Schematic map of free tram stops, not to scale'});
 lines.forEach(p=>v.append(mk('path',{d:'M'+p.map(a=>a.join()).join('L'),class:'ln'})));
-names.forEach(n=>v.append(mk('text',{x:n[1],y:n[2],class:'nm'},n[0])));
-S.forEach(s=>{const n=mk('g',{class:'st'+(s.last_free?' e':''),transform:`translate(${s.x},${s.y})`,tabindex:0,role:'button','aria-label':`Stop ${s.stop}, ${s.name}, ${s.street}. Near ${s.near}`});
+names.forEach(n=>v.append(mk('text',{x:n[1],y:n[2],class:'nm'+(n[3]?' xt':'')},n[0])));
+S.forEach((s,i)=>{s.i=i;const n=s.n=mk('g',{class:'st'+(s.last_free?' e':''),transform:`translate(${s.x},${s.y})`,tabindex:0,role:'button','aria-label':`Stop ${s.stop}, ${s.name}, ${s.street}. Near ${s.near}`});
  n.append(mk('circle',{r:14}),mk('text',{dy:'.35em',class:s.stop.length>2?'sm':''},s.stop));
- n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(s)}});s.n=n;v.append(n)});
-v.addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(v.getScreenCTM().inverse());let b=null,m=34;S.filter(ok).forEach(s=>{const d=Math.hypot(s.x-p.x,s.y-p.y);if(d<m){m=d;b=s}});b?show(b):hide()});
-function show(s){hide();sel=s;s.n.classList.add('on');$('sn').textContent=`Stop ${s.stop}, ${s.name}`;$('sr').textContent=`${s.street}. ${s.routes.includes(' ')?'Routes':'Route'} ${s.routes.split(' ').join(', ')}`;$('sl').replaceChildren(...place(s));$('sx').textContent=s.last_free?'Last free stop on some routes.':'';$('sd').replaceChildren();if(near&&near[0].s===s){$('sn').textContent='Nearest: '+$('sn').textContent;$('sd').append(`${far(near[0].d).replace('a','A')} away. `);if(s.lat){const a=el('a','','Walking directions');a.href=`https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${s.lat},${s.lon}`;a.target='_blank';a.rel='noopener';$('sd').append(a)}$('sd').append(el('span','mut also',' Next closest: '+near.slice(1,3).map(n=>`stop ${n.s.stop} on ${n.s.street} (${far(n.d)})`).join(', ')+'.'))}$('sheet').hidden=false;document.body.classList.add('open')}
-function hide(){if(sel)sel.n.classList.remove('on');sel=null;$('sheet').hidden=true;document.body.classList.remove('open')}
-$('cl').onclick=hide;addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
-R.forEach(r=>$('rt').add(new Option('Route '+r.route,r.route)));
-function draw(){
- const f=S.filter(ok);S.forEach(s=>{const o=ok(s);s.n.classList.toggle('off',!o);s.n.setAttribute('tabindex',o?0:-1)});if(sel&&!ok(sel))hide();
- $('count').textContent=f.length?`Showing ${f.length} of ${S.length}. Tap a stop for details. Streets reuse numbers, so check the street too.`:'No free stop matches. It may be outside the zone.';
- const G=new Map();f.forEach(s=>{const k=s.street+(s.area==='Docklands'&&/Collins|La Trobe|Flinders/.test(s.street)?', Docklands':'');G.has(k)||G.set(k,[]);G.get(k).push(s)});
- $('list').replaceChildren(...[...G].map(([k,a])=>{const d=el('div','grp'),u=el('ul');d.append(el('h3','',k),u);a.forEach(s=>{const l=el('li'),b=el('button','row'+(s.last_free?' e':'')),t=el('span','',s.name),p=el('span','lm');b.type='button';p.append(...place(s));t.append(p);t.append(el('small','','Routes '.slice(0,s.routes.includes(' ')?7:5)+(s.routes.includes(' ')?'':' ')+s.routes.split(' ').join(', ')));b.append(el('b','',s.stop),t);b.onclick=()=>show(s);l.append(b);u.append(l)});return d}));
- const r=$('rt').value;$('routes').replaceChildren(...R.filter(x=>!r||x.route===r).map(x=>{const l=el('li'),d=el('div');d.append(...(x.end_a===x.end_b?[el('span','',x.end_a)]:[el('span','',x.end_a),el('span','','to '+x.end_b)]),el('span','mut',x.streets));l.append(el('b','',x.route),d);return l}));
-}
-const reset=()=>{if(near){near=null;pin.remove();$('lt').textContent='Find my nearest stop';$('lm').textContent='';hide()}};
-$('q').oninput=()=>{reset();draw()};$('rt').onchange=()=>{reset();draw();const f=S.filter(ok);if(f.length&&f.length<S.length)go(f.reduce((a,s)=>a+s.x,0)/f.length)};
-const go=x=>{const c=$('scr');c.scrollTo({left:x/1000*v.getBoundingClientRect().width-c.clientWidth/2})};
-document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>go(b.dataset.x==='1'?640:150));
-draw();go(640);
-// Nearest stop: runs on this device only.
-const pin=mk('g',{id:'pin'});
-function mark(){pin.remove();pin.replaceChildren();if(!near)return;const s=near[0].s,d=mk('g',{class:'drop'});
- d.append(mk('path',{d:'M0,0C0,0 17,-22 17,-33A17,17 0 0 0 -17,-33C-17,-22 0,0 0,0Z'}),mk('circle',{cy:-33,r:6}));
- pin.setAttribute('transform',`translate(${s.x},${s.y-9})`);pin.append(d);v.append(pin)}
-const say=(m,b)=>{$('lm').textContent=m;$('lt').textContent=b||'Find my nearest stop';$('loc').disabled=false};
-function found(p){const a=p.coords.latitude,o=p.coords.longitude,k=Math.PI/180;
- near=S.filter(s=>s.lat&&ok(s)).map(s=>({s,d:6371000*Math.hypot((s.lat-a)*k,(s.lon-o)*k*Math.cos(a*k))})).sort((x,y)=>x.d-y.d);
- if(!near.length){near=null;mark();return say('No stops match your search or route. Clear them and try again.')}
- const n=near[0],r=$('rt').value;mark();
- let m=r?`Closest free stop on route ${r}.`:'';
- if(n.d>1500)m=`You're ${far(n.d)} from the free zone. This is the closest free stop.`;
- else if(p.coords.accuracy>150)m=`Your location is only accurate to ${far(p.coords.accuracy)}, so check the next closest stops too.`;
- say(m,'Update my nearest stop');show(n.s);go(n.s.x);
- if(m)$('sd').prepend(el('span','also',m));
- const y=n.s.n.getBoundingClientRect(),top=document.querySelector('.bar').offsetHeight,bot=innerHeight-$('sheet').offsetHeight;scrollBy(0,y.top-(top+bot)/2);}
-function find(){if(!navigator.geolocation)return say("This browser can't share your location.");
- $('loc').disabled=true;$('lt').textContent='Finding you…';$('lm').textContent='';
- navigator.geolocation.getCurrentPosition(found,e=>say(e.code===1?'Location is blocked. Allow it for this site in your browser settings, then try again.':"Couldn't get your location. Move somewhere with a clearer view of the sky and try again."),{enableHighAccuracy:true,timeout:15000,maximumAge:15000})}
-$('loc').onclick=find;
+ n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(s)}});v.append(n)});
+const pin=mk('g',{id:'pin'});pin.append(mk('path',{d:'M0,0C0,0 17,-22 17,-33A17,17 0 0 0 -17,-33C-17,-22 0,0 0,0Z'}),mk('circle',{cy:-33,r:6}));
+const mark=s=>{S.forEach(x=>x.n.classList.toggle('on',x===s));if(near){pin.setAttribute('transform',`translate(${near[0].s.x},${near[0].s.y-9})`);v.append(pin)}else pin.remove()};
+const PARTS=[[2,70,350,440],[272,2,352,536],[640,60,350,478]];
+const box=(b,crop)=>{v.setAttribute('viewBox',b.join(' '));v.classList.toggle('crop',crop);
+ const [x,y,w,h]=b,inn=(a,c,m)=>!crop||a>=x+m&&a<=x+w-m&&c>=y+m&&c<=y+h-m;S.forEach(s=>s.n.classList.toggle('out',!inn(s.x,s.y,13)));
+ v.querySelectorAll('.nm').forEach((e,i)=>{const n=names[i];e.classList.toggle('out',!(inn(n[1],n[2],3)&&inn(n[1]+n[0].length*7,n[2],0)))});
+ v.querySelectorAll('.ln').forEach((e,i)=>e.classList.toggle('out',crop&&(lines[i].every(p=>p[0]>x+w)||lines[i].every(p=>p[0]<x))));
+ pin.classList.toggle('out',!!near&&!inn(near[0].s.x,near[0].s.y,13))};
+v.addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(v.getScreenCTM().inverse());let b=null,m=34;S.filter(s=>on(s,hot)&&!s.n.classList.contains('out')).forEach(s=>{const d=Math.hypot(s.x-p.x,s.y-p.y);if(d<m){m=d;b=s}});if(b)tap(b)});
+function tap(s){if(location.hash==='#map'){tapped=s;map()}else open(s)}
+function map(){$('mh').append(v);S.forEach(s=>s.n.classList.toggle('off',!on(s,hot)));
+ const wide=innerWidth>=760;box(wide?[0,0,1000,540]:PARTS[part],!wide);mark(tapped);
+ $('mt').textContent=hot?`Free stops on route ${hot}`:'Every free stop';
+ document.querySelectorAll('#parts button').forEach((b,i)=>b.setAttribute('aria-pressed',i===part));
+ const p=$('panel');p.replaceChildren();
+ if(tapped){const h=el('p','',`Stop ${tapped.stop}, ${tapped.name}`),r=el('p','mut o',`${tapped.street}. ${rts(tapped)}`);p.append(h,place(tapped),r)}
+ else{const k=el('p','key');[['','Free stop'],['e','Last free stop on some routes']].forEach(([c,t])=>{const s=el('span'),i=el('i',c);s.append(i,t);k.append(s)});p.append(el('p','','Tap a stop to see what it\'s near.'),k)}
+ if(hot){const b=el('button','','Show all routes');b.type='button';b.style.cssText='text-decoration:underline;height:32px';b.onclick=()=>{hot='';tapped=null;map()};if(!tapped)p.lastChild.remove(),p.append(b)}}
+document.querySelectorAll('#parts button').forEach((b,i)=>b.onclick=()=>{part=i;tapped=null;map()});
+
+// One stop per screen.
+function open(s){cur=s;if(near&&near[0].s!==s){near=null}location.hash==='#stop'?stop():location.hash='stop'}
+function stop(){if(!cur)return location.replace('#near');const s=cur,n=near;
+ $('k').textContent=n?'Your nearest free stop':s.street;$('st').textContent=`Stop ${s.stop}, ${s.name}`;
+ const f=$('facts');f.replaceChildren(place(s),el('p','',(n?s.street+'. ':'')+rts(s)));if(s.last_free)f.append(el('p','mut','Last free stop on some routes.'));
+ $('sh').append(v);S.forEach(x=>x.n.classList.remove('off'));mark(s);
+ const h=$('sh'),w=Math.max(300,Math.min(600,h.clientWidth/1.3)),t=Math.max(150,Math.min(300,w*h.clientHeight/Math.max(1,h.clientWidth)));box([s.x-w/2,s.y-t/2-14,w,t],true);
+ const a=$('act');a.replaceChildren();
+ if(n){f.append(el('p','',note||`${far(n[0].d).replace('a','A')} away.`));f.append(el('p','mut','Next closest: '+n.slice(1,2).map(x=>`stop ${x.s.stop} on ${x.s.street}, ${far(x.d)}`)+'.'))}
+ if(s.lat){const l=el('a','pill','Walking directions');l.style.textDecoration='none';l.href=`https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${s.lat},${s.lon}`;l.target='_blank';l.rel='noopener';a.append(l)}}
+
+// One street per screen; search results are paged too.
+const G=new Map();S.forEach(s=>{const k=s.street+(s.area==='Docklands'&&/Collins|La Trobe|Flinders/.test(s.street)?', Docklands':'');G.has(k)||G.set(k,[]);G.get(k).push(s)});
+const K=[...G.keys()];K.forEach((k,i)=>$('street').add(new Option(k,i)));const res=new Option('Search results',-1);res.hidden=true;$('street').add(res);let si=0,pi=0;
+function stops(){const q=$('q').value.trim().toLowerCase(),L=$('list');let a,t;
+ if(q){$('street').value=-1;const f=S.filter(s=>('stop '+[s.stop,s.name,s.street,s.area,s.near,s.also].join(' ')).toLowerCase().includes(q)),n=Math.max(3,Math.floor(L.clientHeight/62)),c=Math.max(1,Math.ceil(f.length/n));pi=(pi+c)%c;a=f.slice(pi*n,pi*n+n);t=f.length?`${f.length} ${f.length===1?'match':'matches'}`+(c>1?`, page ${pi+1} of ${c}`:''):'No free stop matches. It may be outside the zone.'}
+ else{a=G.get(K[si]);$('street').value=si;t=`Street ${si+1} of ${K.length}`}
+ L.classList.toggle('found',!!q);$('pg').textContent=t;
+ L.replaceChildren(...a.map(s=>{const l=el('li'),b=el('button','row'+(s.last_free?' e':'')),d=el('span');b.type='button';d.append(el('span','t',s.name),el('span','',q?`On ${s.street}, near ${s.near}`:'Near '+where(s)));b.append(el('b','',s.stop),d);b.onclick=()=>{near=null;open(s)};l.append(b);return l}))}
+const turn=d=>{if($('q').value.trim())pi+=d;else si=(si+d+K.length)%K.length;stops()};
+$('sp').onclick=()=>turn(-1);$('sn').onclick=()=>turn(1);$('street').onchange=e=>{$('q').value='';si=+e.target.value;stops()};$('q').oninput=()=>{pi=0;stops()};
+
+// One route per screen.
+let ri=0;R.forEach((r,i)=>{$('route').add(new Option('Route '+r.route,i));$('rt').add(new Option('route '+r.route,r.route))});
+function routes(){const r=R[ri],n=S.filter(s=>on(s,r.route)).length,all=r.end_a===r.end_b;$('route').value=ri;
+ $('rs').textContent=all?'Free the whole way round.':'Free between these two stops.';
+ const end=t=>{const term=t.includes(' (terminus)'),m=t.replace(' (terminus)','').match(/^(Stop [^,]+), (.*)$/),d=el('div','end'+(term?'':' e')),x=el('div','',m[2]);x.append(el('small','',m[1]+(term?', end of the line':', last free stop')));d.append(el('i'),x);return d};
+ const mid=el('div','mid');mid.append(el('span','',`${n} free stops`),el('span','',r.streets==='City Circle'?'City Circle loop':'Via '+r.streets));
+ $('rl').replaceChildren(...(all?[mid]:[end(r.end_a),mid,end(r.end_b)]))}
+const step=d=>{ri=(ri+d+R.length)%R.length;routes()};
+$('rp').onclick=()=>step(-1);$('rn').onclick=()=>step(1);$('route').onchange=e=>{ri=+e.target.value;routes()};
+$('rm').onclick=()=>{hot=R[ri].route;tapped=null;const c=PARTS.map(b=>S.filter(s=>on(s,hot)&&s.x>=b[0]&&s.x<=b[0]+b[2]).length);part=c.indexOf(Math.max(...c));keep=true;location.hash='map'};let keep=false;
+
+// Nearest stop: worked out on this device only.
+const say=m=>{$('msg').textContent=m;$('lt').textContent='Find my nearest stop';$('loc').disabled=false};
+function found(p){const a=p.coords.latitude,o=p.coords.longitude,k=Math.PI/180,r=$('rt').value;
+ near=S.filter(s=>s.lat&&on(s,r)).map(s=>({s,d:6371000*Math.hypot((s.lat-a)*k,(s.lon-o)*k*Math.cos(a*k))})).sort((x,y)=>x.d-y.d);
+ const d=near[0].d;note=d>1500?`You're ${far(d)} away, outside the free zone.`:p.coords.accuracy>150?`${far(d).replace('a','A')} away, but your location is only accurate to ${far(p.coords.accuracy)}.`:'';
+ say('Your location stays on your device.');cur=near[0].s;const x=cur.x;part=x<272?0:x<640?1:2;tapped=cur;location.hash==='#stop'?stop():location.hash='stop'}
+$('loc').onclick=()=>{if(!navigator.geolocation)return say("This browser can't share your location.");
+ $('loc').disabled=true;$('lt').textContent='Finding you…';
+ navigator.geolocation.getCurrentPosition(found,e=>say(e.code===1?'Location is blocked. Allow it for this site in your browser settings, then try again.':"Couldn't get your location. Try again with a clearer view of the sky."),{enableHighAccuracy:true,timeout:15000,maximumAge:15000})};
+
+// Screens
+const V={near(){},map,stops,routes,stop,info(){}};
+function show(){let h=location.hash.slice(1);if(!V[h])h='near';if(h==='map'&&!keep)hot='';keep=false;
+ document.querySelectorAll('.v').forEach(e=>e.hidden=e.id!==h);
+ document.querySelectorAll('nav a').forEach(a=>{const c=a.hash.slice(1)===(h==='stop'?(near?'near':'stops'):h);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.querySelector('main').scrollTop=0;V[h]()}
+addEventListener('hashchange',show);addEventListener('resize',()=>{keep=true;const h=location.hash.slice(1);if(V[h])V[h]();keep=false});
+// Swipe or arrow keys turn the page on the paged screens.
+const flip=d=>{const h=location.hash;if(h==='#stops')turn(d);else if(h==='#routes')step(d);else if(h==='#map'&&innerWidth<760){part=(part+d+3)%3;tapped=null;map()}};
+let x0,y0;const m=document.querySelector('main');m.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+m.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x0;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(t.clientY-y0))flip(dx<0?1:-1)},{passive:true});
+addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')flip(1);if(e.key==='ArrowLeft')flip(-1)});
+show();
 }
 </script>
 </body></html>
