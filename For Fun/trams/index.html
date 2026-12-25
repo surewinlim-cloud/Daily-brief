@@ -14,7 +14,7 @@
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
-body.open{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+body.open{padding-bottom:calc(260px + env(safe-area-inset-bottom))}
 .w{max-width:1100px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
 .top{background:var(--blue);color:#fff;padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:16px}
 h1{font-size:clamp(27px,7vw,42px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
@@ -32,10 +32,17 @@ button{cursor:pointer}
 .key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;padding-block:4px 10px}
 .key i{display:inline-block;width:13px;height:13px;border-radius:50%;background:#fff;margin-right:6px;vertical-align:-1px}
 .key .e{background:var(--gold)}
+.near{padding-top:14px}
+.near button{height:50px;background:var(--gold);border-color:var(--gold);color:#10233f;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;max-width:420px}
+.near button:disabled{opacity:.7}
+.near p{margin:8px 0 0;font-size:15px;color:#fff}
+.near p:empty{display:none}
+#pin{pointer-events:none}
+@media(prefers-reduced-motion:no-preference){#pin .drop{animation:drop .45s ease-out}@keyframes drop{from{transform:translateY(-40px);opacity:0}}}
 .jump{display:none;gap:8px;padding-bottom:10px}
 .jump button{background:#174587;border-color:#4a6da6;color:#fff}
 .scr{overflow-x:auto;-webkit-overflow-scrolling:touch}
-svg{display:block;width:100%;height:auto;max-width:1100px;margin:auto}
+#svg{display:block;width:100%;height:auto;max-width:1100px;margin:auto}
 .st{cursor:pointer}.st:focus{outline:none}.st:focus-visible circle{stroke:#ff8a5c;stroke-width:5}
 .off{opacity:.15}
 .st.on circle{stroke:#ff8a5c;stroke-width:5}
@@ -43,6 +50,7 @@ svg{display:block;width:100%;height:auto;max-width:1100px;margin:auto}
 .sheet div{max-width:680px;margin:auto;position:relative;padding-right:56px}
 .sheet strong{display:block;font-size:19px;line-height:1.25;margin-bottom:4px}
 .sheet p{margin:0 0 4px}
+.also{display:block;font-size:14px}
 .sheet button{position:absolute;right:0;top:0;width:44px;height:44px;padding:0;font-size:22px}
 .grid{columns:320px;column-gap:40px}
 .grp{break-inside:avoid;padding-bottom:4px}
@@ -58,87 +66,88 @@ li:only-child .row{background:none}
 .rt li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
 .rt b{font-size:22px;line-height:1.2}
 .rt span{display:block}
-@media(max-width:760px){.jump{display:flex}svg{width:960px;max-width:none}.map .hint{display:block}}
+@media(max-width:760px){.jump{display:flex}#svg{width:960px;max-width:none}.map .hint{display:block}}
 </style>
 </head>
 <body>
 <header class="top"><div class="w"><h1>Where Melbourne trams are free</h1>
-<p>61 stops on 22 routes. Travel only between them and you don't need a myki. Riding past a yellow stop? Touch on first.</p></div></header>
+<p>62 stops on 22 routes. Travel only between them and you don't need a myki. Riding past a yellow stop? Touch on first.</p></div></header>
 <div class="bar"><div class="w"><input id="q" type="search" aria-label="Search stop, street or landmark" placeholder="Stop, street, landmark" autocomplete="off"><select id="rt" aria-label="Tram route"><option value="">All routes</option></select></div></div>
 <main>
-<section class="map" aria-label="Map"><div class="w"><div class="key" style="padding-top:12px"><span><i></i>Free stop</span><span><i class="e"></i>Last free stop on some routes</span><span>Not to scale</span></div>
+<section class="map" id="map" aria-label="Map"><div class="w"><div class="near"><button type="button" id="loc"><svg viewBox="0 0 24 32" style="width:16px;height:22px;margin:0" aria-hidden="true"><path d="M12 31C12 31 23 18 23 11.5A11 11 0 0 0 1 11.5C1 18 12 31 12 31Z" fill="#c8321e"/><circle cx="12" cy="11.5" r="4" fill="#fff"/></svg><span id="lt">Find my nearest stop</span></button><p id="lm" role="status"></p></div><div class="key" style="padding-top:12px"><span><i></i>Free stop</span><span><i class="e"></i>Last free stop on some routes</span><span>Not to scale</span></div>
 <div class="jump"><button type="button" data-x="0">Docklands</button><button type="button" data-x="1">City centre</button></div></div>
 <div class="scr" id="scr"><svg id="svg" viewBox="0 0 1000 540" role="group" aria-label="Schematic map of free tram stops. Every stop is also in the list below."></svg></div></section>
 <div class="w">
 <section><h2>All stops by street</h2><p class="mut" id="count" aria-live="polite"></p><div class="grid" id="list"></div></section>
 <section><h2>Where each route stops being free</h2><p class="mut">You ride free between these two stops. Nothing is charged beyond a terminus, because the line ends there.</p><ul class="rt" id="routes"></ul></section>
-<section><h2>About this page</h2><p class="mut">An unofficial guide compiled in December 2026. Zone limits come from the state's published ticketing conditions (December 2019 table); stop names come from public maps and stop lists. Two numbers, stop 4 on William Street and stop 120 on Spencer Street, rest on a single unofficial list. Stops can close or move, so follow the signs at the stop.</p><p><a href="https://transport.vic.gov.au/plan-a-journey/network-maps/melbourne-public-transport-maps">Official Free Tram Zone map</a></p></section>
+<section><h2>About this page</h2><p class="mut">An unofficial guide compiled in December 2026. Zone limits come from the state's published ticketing conditions (December 2019 table); stop names come from public maps and stop lists. The nearest-stop finder uses stop positions that are part published and part worked out from the street grid, so distances are approximate and straight-line. Your location stays on your device: this page never sends or saves it. Stops can close or move, so follow the signs at the stop.</p><p><a href="https://transport.vic.gov.au/plan-a-journey/network-maps/melbourne-public-transport-maps">Official Free Tram Zone map</a></p></section>
 </div></main>
-<aside class="sheet" id="sheet" hidden aria-live="polite"><div><strong id="sn"></strong><p id="sr"></p><p class="mut" id="sx"></p><button type="button" id="cl" aria-label="Close">×</button></div></aside>
+<aside class="sheet" id="sheet" hidden aria-live="polite"><div><strong id="sn"></strong><p id="sr"></p><p class="mut" id="sx"></p><p id="sd"></p><button type="button" id="cl" aria-label="Close">×</button></div></aside>
 <script>
 {
 const S=[
-{"stop": "8", "name": "La Trobe St & Swanston St", "street": "Swanston Street", "area": "City centre", "routes": "1 3 5 6 16 64 67 72", "near": "Melbourne Central, State Library", "last_free": "Yes", "x": 675, "y": 135},
-{"stop": "10", "name": "Bourke St & Swanston St", "street": "Swanston Street", "area": "City centre", "routes": "1 3 5 6 16 64 67 72", "near": "Bourke Street Mall", "last_free": "", "x": 675, "y": 275},
-{"stop": "11", "name": "Collins St & Swanston St", "street": "Swanston Street", "area": "City centre", "routes": "1 3 5 6 16 64 67 72", "near": "Melbourne Town Hall", "last_free": "", "x": 675, "y": 345},
-{"stop": "13", "name": "Federation Square", "street": "Swanston Street", "area": "City centre", "routes": "1 3 5 6 16 64 67 72", "near": "Flinders Street Station", "last_free": "Yes", "x": 675, "y": 500},
-{"stop": "1", "name": "Flinders St & Elizabeth St", "street": "Elizabeth Street", "area": "City centre", "routes": "19 57 59", "near": "Flinders Street Station", "last_free": "", "x": 600, "y": 425},
-{"stop": "2", "name": "Collins St & Elizabeth St", "street": "Elizabeth Street", "area": "City centre", "routes": "19 57 59", "near": "Block Arcade", "last_free": "", "x": 600, "y": 350},
-{"stop": "3", "name": "Bourke St & Elizabeth St", "street": "Elizabeth Street", "area": "City centre", "routes": "19 57 59", "near": "Bourke Street Mall", "last_free": "", "x": 600, "y": 280},
-{"stop": "5", "name": "La Trobe St & Elizabeth St", "street": "Elizabeth Street", "area": "City centre", "routes": "19 57 59", "near": "Melbourne Central", "last_free": "", "x": 600, "y": 205},
-{"stop": "7", "name": "Queen Victoria Market", "street": "Elizabeth Street", "area": "Queen Victoria Market", "routes": "19 57 59", "near": "Queen Victoria Market", "last_free": "Yes", "x": 600, "y": 105},
-{"stop": "8", "name": "Peel St & Victoria St", "street": "Victoria Street", "area": "Queen Victoria Market", "routes": "57", "near": "Queen Victoria Market", "last_free": "Yes", "x": 500, "y": 60},
-{"stop": "1", "name": "Flinders St & Queensbridge St", "street": "William Street", "area": "City centre", "routes": "58", "near": "Immigration Museum, SEA LIFE", "last_free": "Yes", "x": 450, "y": 500},
-{"stop": "4", "name": "Collins St & William St", "street": "William Street", "area": "City centre", "routes": "58", "near": "Law and business district", "last_free": "", "x": 450, "y": 350},
-{"stop": "5", "name": "Bourke St & William St", "street": "William Street", "area": "City centre", "routes": "58", "near": "Supreme Court", "last_free": "", "x": 450, "y": 280},
-{"stop": "7", "name": "Flagstaff Station", "street": "William Street", "area": "City centre", "routes": "58", "near": "Flagstaff Gardens", "last_free": "", "x": 450, "y": 205},
-{"stop": "9", "name": "Queen Victoria Market", "street": "Peel Street", "area": "Queen Victoria Market", "routes": "58", "near": "Queen Victoria Market", "last_free": "", "x": 450, "y": 100},
-{"stop": "10", "name": "Victoria St & Peel St", "street": "Peel Street", "area": "Queen Victoria Market", "routes": "58", "near": "Queen Victoria Market", "last_free": "Yes", "x": 450, "y": 30},
-{"stop": "1", "name": "Spencer St & Collins St", "street": "Collins Street", "area": "City centre", "routes": "11 12 48 109", "near": "Southern Cross Station", "last_free": "", "x": 332, "y": 380},
-{"stop": "3", "name": "William St & Collins St", "street": "Collins Street", "area": "City centre", "routes": "11 12 48 109", "near": "Rialto Towers", "last_free": "", "x": 450, "y": 380},
-{"stop": "5", "name": "Elizabeth St & Collins St", "street": "Collins Street", "area": "City centre", "routes": "11 12 48 109", "near": "Block Arcade", "last_free": "", "x": 600, "y": 380},
-{"stop": "6", "name": "Swanston St & Collins St", "street": "Collins Street", "area": "City centre", "routes": "11 12 48 109", "near": "Melbourne Town Hall", "last_free": "", "x": 675, "y": 380},
-{"stop": "7", "name": "101 Collins St", "street": "Collins Street", "area": "City centre", "routes": "11 12 48 109", "near": "Theatres, Collins Street shops", "last_free": "", "x": 790, "y": 380},
-{"stop": "8", "name": "Spring St & Collins St", "street": "Collins Street", "area": "City centre", "routes": "11 12 48 109", "near": "Old Treasury Building", "last_free": "Yes", "x": 868, "y": 380},
-{"stop": "1", "name": "Spencer St & Bourke St", "street": "Bourke Street", "area": "City centre", "routes": "86 96", "near": "Southern Cross Station", "last_free": "", "x": 300, "y": 310},
-{"stop": "3", "name": "William St & Bourke St", "street": "Bourke Street", "area": "City centre", "routes": "86 96", "near": "Supreme Court", "last_free": "", "x": 450, "y": 310},
-{"stop": "4", "name": "Queen St & Bourke St", "street": "Bourke Street", "area": "City centre", "routes": "86 96", "near": "", "last_free": "", "x": 525, "y": 310},
-{"stop": "5", "name": "Elizabeth St & Bourke St", "street": "Bourke Street", "area": "City centre", "routes": "86 96", "near": "Bourke Street Mall", "last_free": "", "x": 600, "y": 310},
-{"stop": "6", "name": "Swanston St & Bourke St", "street": "Bourke Street", "area": "City centre", "routes": "86 96", "near": "Bourke Street Mall", "last_free": "", "x": 675, "y": 310},
-{"stop": "7", "name": "Russell St & Bourke St", "street": "Bourke Street", "area": "City centre", "routes": "86 96", "near": "Chinatown", "last_free": "", "x": 750, "y": 310},
-{"stop": "9", "name": "Spring St & Bourke St", "street": "Bourke Street", "area": "City centre", "routes": "35 86 96", "near": "Parliament House, Princess Theatre", "last_free": "", "x": 900, "y": 310},
-{"stop": "10", "name": "Parliament Station", "street": "Nicholson Street", "area": "City centre", "routes": "35 86 96", "near": "Parliament Station", "last_free": "Yes", "x": 900, "y": 240},
-{"stop": "10", "name": "Nicholson St & Victoria Pde", "street": "Nicholson Street", "area": "City centre", "routes": "30 35", "near": "Carlton Gardens", "last_free": "Yes", "x": 900, "y": 110},
-{"stop": "1", "name": "Spencer St & La Trobe St", "street": "La Trobe Street", "area": "City centre", "routes": "30 35 86", "near": "", "last_free": "", "x": 300, "y": 170},
-{"stop": "3", "name": "William St & La Trobe St", "street": "La Trobe Street", "area": "City centre", "routes": "30 35", "near": "Flagstaff Station and Gardens", "last_free": "", "x": 450, "y": 170},
-{"stop": "5", "name": "Elizabeth St & La Trobe St", "street": "La Trobe Street", "area": "City centre", "routes": "30 35", "near": "Melbourne Central", "last_free": "", "x": 600, "y": 170},
-{"stop": "6", "name": "Swanston St & La Trobe St", "street": "La Trobe Street", "area": "City centre", "routes": "30 35", "near": "State Library, Melbourne Central", "last_free": "", "x": 675, "y": 170},
-{"stop": "8", "name": "Exhibition St & La Trobe St", "street": "La Trobe Street", "area": "City centre", "routes": "30 35", "near": "", "last_free": "", "x": 800, "y": 170},
-{"stop": "9", "name": "Victoria St & La Trobe St", "street": "La Trobe Street", "area": "City centre", "routes": "30 35", "near": "Carlton Gardens", "last_free": "", "x": 848, "y": 142},
-{"stop": "1", "name": "Spencer St & Flinders St", "street": "Flinders Street", "area": "City centre", "routes": "35 70 75", "near": "", "last_free": "", "x": 300, "y": 460},
-{"stop": "2", "name": "Melbourne Aquarium", "street": "Flinders Street", "area": "City centre", "routes": "35 70 75", "near": "SEA LIFE Melbourne Aquarium", "last_free": "", "x": 375, "y": 460},
-{"stop": "3", "name": "Market St & Flinders St", "street": "Flinders Street", "area": "City centre", "routes": "35 70 75", "near": "Immigration Museum", "last_free": "", "x": 487, "y": 460},
-{"stop": "4", "name": "Elizabeth St & Flinders St", "street": "Flinders Street", "area": "City centre", "routes": "35 70 75", "near": "Flinders Street Station", "last_free": "", "x": 600, "y": 460},
-{"stop": "5", "name": "Swanston St & Flinders St", "street": "Flinders Street", "area": "City centre", "routes": "35 70 75", "near": "Flinders Street Station, Federation Square", "last_free": "", "x": 675, "y": 460},
-{"stop": "6", "name": "Russell St & Flinders St", "street": "Flinders Street", "area": "City centre", "routes": "35 70 75", "near": "Federation Square, Forum Theatre", "last_free": "Yes", "x": 750, "y": 460},
-{"stop": "8", "name": "Spring St & Flinders St", "street": "Flinders Street", "area": "City centre", "routes": "35 75", "near": "", "last_free": "Yes", "x": 900, "y": 460},
+{"stop": "8", "name": "La Trobe St & Swanston St", "street": "Swanston Street", "area": "City centre", "routes": "1 3 5 6 16 64 67 72", "near": "Melbourne Central, State Library", "last_free": "Yes", "x": 675, "y": 135, "lat": -37.80987, "lon": 144.96393},
+{"stop": "10", "name": "Bourke St & Swanston St", "street": "Swanston Street", "area": "City centre", "routes": "1 3 5 6 16 64 67 72", "near": "Bourke Street Mall", "last_free": "", "x": 675, "y": 275, "lat": -37.81299, "lon": 144.96542},
+{"stop": "11", "name": "Collins St & Swanston St", "street": "Swanston Street", "area": "City centre", "routes": "1 3 5 6 16 64 67 72", "near": "Melbourne Town Hall", "last_free": "", "x": 675, "y": 345, "lat": -37.81498, "lon": 144.96633},
+{"stop": "13", "name": "Federation Square", "street": "Swanston Street", "area": "City centre", "routes": "1 3 5 6 16 64 67 72", "near": "Flinders Street Station", "last_free": "Yes", "x": 675, "y": 500, "lat": -37.81806, "lon": 144.96774},
+{"stop": "1", "name": "Flinders St & Elizabeth St", "street": "Elizabeth Street", "area": "City centre", "routes": "19 57 59", "near": "Flinders Street Station", "last_free": "", "x": 600, "y": 425, "lat": -37.81765, "lon": 144.96478},
+{"stop": "2", "name": "Collins St & Elizabeth St", "street": "Elizabeth Street", "area": "City centre", "routes": "19 57 59", "near": "Block Arcade", "last_free": "", "x": 600, "y": 350, "lat": -37.81591, "lon": 144.96394},
+{"stop": "3", "name": "Bourke St & Elizabeth St", "street": "Elizabeth Street", "area": "City centre", "routes": "19 57 59", "near": "Bourke Street Mall", "last_free": "", "x": 600, "y": 280, "lat": -37.81452, "lon": 144.96331},
+{"stop": "5", "name": "La Trobe St & Elizabeth St", "street": "Elizabeth Street", "area": "City centre", "routes": "19 57 59", "near": "Melbourne Central", "last_free": "", "x": 600, "y": 205, "lat": -37.81065, "lon": 144.96154},
+{"stop": "7", "name": "Queen Victoria Market", "street": "Elizabeth Street", "area": "Queen Victoria Market", "routes": "19 57 59", "near": "Queen Victoria Market", "last_free": "Yes", "x": 600, "y": 105, "lat": -37.80727, "lon": 144.95999},
+{"stop": "8", "name": "Peel St & Victoria St", "street": "Victoria Street", "area": "Queen Victoria Market", "routes": "57", "near": "Queen Victoria Market", "last_free": "Yes", "x": 500, "y": 60, "lat": -37.80593, "lon": 144.95624},
+{"stop": "1", "name": "Flinders St & Queensbridge St", "street": "William Street", "area": "City centre", "routes": "58", "near": "Immigration Museum, SEA LIFE", "last_free": "Yes", "x": 450, "y": 500, "lat": -37.81955, "lon": 144.96153},
+{"stop": "4", "name": "Collins St & William St", "street": "William Street", "area": "City centre", "routes": "58", "near": "Law and business district", "last_free": "", "x": 450, "y": 350, "lat": -37.81727, "lon": 144.95897},
+{"stop": "5", "name": "Bourke St & William St", "street": "William Street", "area": "City centre", "routes": "58", "near": "Supreme Court", "last_free": "", "x": 450, "y": 280, "lat": -37.81598, "lon": 144.95836},
+{"stop": "7", "name": "Flagstaff Station", "street": "William Street", "area": "City centre", "routes": "58", "near": "Flagstaff Gardens", "last_free": "", "x": 450, "y": 205, "lat": -37.81245, "lon": 144.95679},
+{"stop": "9", "name": "Queen Victoria Market", "street": "Peel Street", "area": "Queen Victoria Market", "routes": "58", "near": "Queen Victoria Market", "last_free": "", "x": 450, "y": 100, "lat": -37.8074, "lon": 144.9566},
+{"stop": "10", "name": "Victoria St & Peel St", "street": "Peel Street", "area": "Queen Victoria Market", "routes": "58", "near": "Queen Victoria Market", "last_free": "Yes", "x": 450, "y": 30, "lat": -37.8055, "lon": 144.9563},
+{"stop": "1", "name": "Spencer St & Collins St", "street": "Collins Street", "area": "City centre", "routes": "11 12 48 109", "near": "Southern Cross Station", "last_free": "", "x": 332, "y": 380, "lat": -37.81894, "lon": 144.9548},
+{"stop": "3", "name": "William St & Collins St", "street": "Collins Street", "area": "City centre", "routes": "11 12 48 109", "near": "Rialto Towers", "last_free": "", "x": 450, "y": 380, "lat": -37.81767, "lon": 144.95913},
+{"stop": "5", "name": "Elizabeth St & Collins St", "street": "Collins Street", "area": "City centre", "routes": "11 12 48 109", "near": "Block Arcade", "last_free": "", "x": 600, "y": 380, "lat": -37.81639, "lon": 144.9636},
+{"stop": "6", "name": "Swanston St & Collins St", "street": "Collins Street", "area": "City centre", "routes": "11 12 48 109", "near": "Melbourne Town Hall", "last_free": "", "x": 675, "y": 380, "lat": -37.8154, "lon": 144.9668},
+{"stop": "7", "name": "101 Collins St", "street": "Collins Street", "area": "City centre", "routes": "11 12 48 109", "near": "Theatres, Collins Street shops", "last_free": "", "x": 790, "y": 380, "lat": -37.81413, "lon": 144.97114},
+{"stop": "8", "name": "Spring St & Collins St", "street": "Collins Street", "area": "City centre", "routes": "11 12 48 109", "near": "Old Treasury Building", "last_free": "Yes", "x": 868, "y": 380, "lat": -37.8134, "lon": 144.97361},
+{"stop": "1", "name": "Spencer St & Bourke St", "street": "Bourke Street", "area": "City centre", "routes": "86 96", "near": "Southern Cross Station", "last_free": "", "x": 300, "y": 310, "lat": -37.81703, "lon": 144.95364},
+{"stop": "3", "name": "William St & Bourke St", "street": "Bourke Street", "area": "City centre", "routes": "86 96", "near": "Supreme Court", "last_free": "", "x": 450, "y": 310, "lat": -37.8157, "lon": 144.95801},
+{"stop": "4", "name": "Queen St & Bourke St", "street": "Bourke Street", "area": "City centre", "routes": "86 96", "near": "", "last_free": "", "x": 525, "y": 310, "lat": -37.81502, "lon": 144.96045},
+{"stop": "5", "name": "Elizabeth St & Bourke St", "street": "Bourke Street", "area": "City centre", "routes": "86 96", "near": "Bourke Street Mall", "last_free": "", "x": 600, "y": 310, "lat": -37.81408, "lon": 144.96367},
+{"stop": "6", "name": "Swanston St & Bourke St", "street": "Bourke Street", "area": "City centre", "routes": "86 96", "near": "Bourke Street Mall", "last_free": "", "x": 675, "y": 310, "lat": -37.81342, "lon": 144.9659},
+{"stop": "7", "name": "Russell St & Bourke St", "street": "Bourke Street", "area": "City centre", "routes": "86 96", "near": "Chinatown", "last_free": "", "x": 750, "y": 310, "lat": -37.81269, "lon": 144.96837},
+{"stop": "9", "name": "Spring St & Bourke St", "street": "Bourke Street", "area": "City centre", "routes": "35 86 96", "near": "Parliament House, Princess Theatre", "last_free": "", "x": 900, "y": 310, "lat": -37.81166, "lon": 144.97324},
+{"stop": "10", "name": "Parliament Station", "street": "Nicholson Street", "area": "City centre", "routes": "35 86 96", "near": "Parliament Station", "last_free": "Yes", "x": 900, "y": 240, "lat": -37.80945, "lon": 144.9729},
+{"stop": "10", "name": "Nicholson St & Victoria Pde", "street": "Nicholson Street", "area": "City centre", "routes": "30 35", "near": "Carlton Gardens", "last_free": "Yes", "x": 900, "y": 110, "lat": -37.80798, "lon": 144.97356},
+{"stop": "1", "name": "Spencer St & La Trobe St", "street": "La Trobe Street", "area": "City centre", "routes": "30 35", "near": "", "last_free": "", "x": 300, "y": 170, "lat": -37.81306, "lon": 144.95182},
+{"stop": "3", "name": "William St & La Trobe St", "street": "La Trobe Street", "area": "City centre", "routes": "30 35", "near": "Flagstaff Station and Gardens", "last_free": "", "x": 450, "y": 170, "lat": -37.81153, "lon": 144.95704},
+{"stop": "5", "name": "Elizabeth St & La Trobe St", "street": "La Trobe Street", "area": "City centre", "routes": "30 35", "near": "Melbourne Central", "last_free": "", "x": 600, "y": 170, "lat": -37.81035, "lon": 144.96102},
+{"stop": "6", "name": "Swanston St & La Trobe St", "street": "La Trobe Street", "area": "City centre", "routes": "30 35", "near": "State Library, Melbourne Central", "last_free": "", "x": 675, "y": 170, "lat": -37.80945, "lon": 144.96408},
+{"stop": "8", "name": "Exhibition St & La Trobe St", "street": "La Trobe Street", "area": "City centre", "routes": "30 35", "near": "", "last_free": "", "x": 800, "y": 170, "lat": -37.8081, "lon": 144.96866},
+{"stop": "9", "name": "Victoria St & La Trobe St", "street": "La Trobe Street", "area": "City centre", "routes": "30 35", "near": "Carlton Gardens", "last_free": "", "x": 848, "y": 142, "lat": -37.80745, "lon": 144.97047},
+{"stop": "1", "name": "Spencer St & Flinders St", "street": "Flinders Street", "area": "City centre", "routes": "35 70 75", "near": "", "last_free": "", "x": 300, "y": 460, "lat": -37.82101, "lon": 144.95542},
+{"stop": "2", "name": "Melbourne Aquarium", "street": "Flinders Street", "area": "City centre", "routes": "35 70 75", "near": "SEA LIFE Melbourne Aquarium", "last_free": "", "x": 375, "y": 460, "lat": -37.82031, "lon": 144.95781},
+{"stop": "3", "name": "Market St & Flinders St", "street": "Flinders Street", "area": "City centre", "routes": "35 70 75", "near": "Immigration Museum", "last_free": "", "x": 487, "y": 460, "lat": -37.81932, "lon": 144.96115},
+{"stop": "4", "name": "Elizabeth St & Flinders St", "street": "Flinders Street", "area": "City centre", "routes": "35 70 75", "near": "Flinders Street Station", "last_free": "", "x": 600, "y": 460, "lat": -37.8184, "lon": 144.96432},
+{"stop": "5", "name": "Swanston St & Flinders St", "street": "Flinders Street", "area": "City centre", "routes": "35 70 75", "near": "Flinders Street Station, Federation Square", "last_free": "", "x": 675, "y": 460, "lat": -37.81776, "lon": 144.96648},
+{"stop": "6", "name": "Russell St & Flinders St", "street": "Flinders Street", "area": "City centre", "routes": "35 70 75", "near": "Federation Square, Forum Theatre", "last_free": "Yes", "x": 750, "y": 460, "lat": -37.81673, "lon": 144.96994},
+{"stop": "8", "name": "Spring St & Flinders St", "street": "Flinders Street", "area": "City centre", "routes": "35 75", "near": "", "last_free": "Yes", "x": 900, "y": 460, "lat": -37.81543, "lon": 144.97429},
 {"stop": "7", "name": "Old Treasury Building", "street": "Spring Street", "area": "City centre", "routes": "35", "near": "Old Treasury Building", "last_free": "", "x": 900, "y": 412},
-{"stop": "120", "name": "Lonsdale St & Spencer St", "street": "Spencer Street", "area": "City centre", "routes": "86", "near": "", "last_free": "", "x": 300, "y": 240},
-{"stop": "122", "name": "Southern Cross Station", "street": "Spencer Street", "area": "City centre", "routes": "96", "near": "Southern Cross Station", "last_free": "", "x": 300, "y": 350},
-{"stop": "124", "name": "Batman Park", "street": "Spencer Street", "area": "City centre", "routes": "12 96 109", "near": "Batman Park, Yarra River", "last_free": "Yes", "x": 300, "y": 505},
-{"stop": "D1", "name": "Docklands Stadium", "street": "La Trobe Street", "area": "Docklands", "routes": "30 35 86", "near": "Marvel Stadium", "last_free": "", "x": 205, "y": 170},
-{"stop": "D2", "name": "Central Pier", "street": "Harbour Esplanade", "area": "Docklands", "routes": "30 35 70 75 86", "near": "Victoria Harbour", "last_free": "", "x": 110, "y": 195},
-{"stop": "D3", "name": "Stadium Precinct", "street": "Harbour Esplanade", "area": "Docklands", "routes": "35 70 75", "near": "Marvel Stadium", "last_free": "", "x": 110, "y": 245},
-{"stop": "D4", "name": "Docklands Park", "street": "Harbour Esplanade", "area": "Docklands", "routes": "35 70 75", "near": "Docklands Park", "last_free": "", "x": 110, "y": 295},
-{"stop": "D5", "name": "The Goods Shed", "street": "Harbour Esplanade", "area": "Docklands", "routes": "35 70 75", "near": "The Goods Shed", "last_free": "", "x": 110, "y": 342},
-{"stop": "D6", "name": "Flinders St West", "street": "Flinders Street", "area": "Docklands", "routes": "35 70 75", "near": "", "last_free": "", "x": 185, "y": 460},
-{"stop": "D10", "name": "NewQuay", "street": "Docklands Drive", "area": "Docklands", "routes": "35 70 86", "near": "NewQuay restaurants", "last_free": "", "x": 100, "y": 110},
-{"stop": "D11", "name": "Waterfront City", "street": "Docklands Drive", "area": "Docklands", "routes": "35 70 86", "near": "The District Docklands, O'Brien Icehouse", "last_free": "", "x": 40, "y": 110},
-{"stop": "D14", "name": "Southern Cross Station (west)", "street": "Collins Street", "area": "Docklands", "routes": "11 48", "near": "Southern Cross Station", "last_free": "", "x": 262, "y": 380},
-{"stop": "D15", "name": "Batman's Hill", "street": "Collins Street", "area": "Docklands", "routes": "11 48", "near": "", "last_free": "", "x": 207, "y": 380},
-{"stop": "D16", "name": "Harbour Esplanade", "street": "Collins Street", "area": "Docklands", "routes": "11 48", "near": "", "last_free": "", "x": 152, "y": 380},
-{"stop": "D17", "name": "Collins Landing", "street": "Collins Street", "area": "Docklands", "routes": "11 48", "near": "", "last_free": "", "x": 70, "y": 380},
-{"stop": "D18", "name": "Victoria Harbour", "street": "Collins Street", "area": "Docklands", "routes": "11 48", "near": "Victoria Harbour", "last_free": "", "x": 28, "y": 350}
+{"stop": "119", "name": "La Trobe St & Spencer St", "street": "Spencer Street", "area": "City centre", "routes": "86", "near": "", "last_free": "", "x": 300, "y": 205, "lat": -37.81357, "lon": 144.95163},
+{"stop": "120", "name": "Lonsdale St & Spencer St", "street": "Spencer Street", "area": "City centre", "routes": "86", "near": "", "last_free": "", "x": 300, "y": 240, "lat": -37.81515, "lon": 144.95236},
+{"stop": "122", "name": "Southern Cross Station", "street": "Spencer Street", "area": "City centre", "routes": "96", "near": "Southern Cross Station", "last_free": "", "x": 300, "y": 350, "lat": -37.81854, "lon": 144.95392},
+{"stop": "124", "name": "Batman Park", "street": "Spencer Street", "area": "City centre", "routes": "12 96 109", "near": "Batman Park, Yarra River", "last_free": "Yes", "x": 300, "y": 505, "lat": -37.82155, "lon": 144.95522},
+{"stop": "D1", "name": "Docklands Stadium", "street": "La Trobe Street", "area": "Docklands", "routes": "30 35 86", "near": "Marvel Stadium", "last_free": "", "x": 205, "y": 170, "lat": -37.81441, "lon": 144.94724},
+{"stop": "D2", "name": "Central Pier", "street": "Harbour Esplanade", "area": "Docklands", "routes": "30 35 70 75 86", "near": "Victoria Harbour", "last_free": "", "x": 110, "y": 195, "lat": -37.8142, "lon": 144.9446},
+{"stop": "D3", "name": "Stadium Precinct", "street": "Harbour Esplanade", "area": "Docklands", "routes": "35 70 75", "near": "Marvel Stadium", "last_free": "", "x": 110, "y": 245, "lat": -37.8175, "lon": 144.9459},
+{"stop": "D4", "name": "Docklands Park", "street": "Harbour Esplanade", "area": "Docklands", "routes": "35 70 75", "near": "Docklands Park", "last_free": "", "x": 110, "y": 295, "lat": -37.82158, "lon": 144.94758},
+{"stop": "D5", "name": "The Goods Shed", "street": "Harbour Esplanade", "area": "Docklands", "routes": "35 70 75", "near": "The Goods Shed", "last_free": "", "x": 110, "y": 342, "lat": -37.82184, "lon": 144.95117},
+{"stop": "D6", "name": "Flinders St West", "street": "Flinders Street", "area": "Docklands", "routes": "35 70 75", "near": "", "last_free": "", "x": 185, "y": 460, "lat": -37.8216, "lon": 144.9533},
+{"stop": "D10", "name": "NewQuay", "street": "Docklands Drive", "area": "Docklands", "routes": "35 70 86", "near": "NewQuay restaurants", "last_free": "", "x": 100, "y": 110, "lat": -37.814, "lon": 144.9417},
+{"stop": "D11", "name": "Waterfront City", "street": "Docklands Drive", "area": "Docklands", "routes": "35 70 86", "near": "The District Docklands, O'Brien Icehouse", "last_free": "", "x": 40, "y": 110, "lat": -37.81454, "lon": 144.93849},
+{"stop": "D14", "name": "Southern Cross Station (west)", "street": "Collins Street", "area": "Docklands", "routes": "11 48", "near": "Southern Cross Station", "last_free": "", "x": 262, "y": 380, "lat": -37.81956, "lon": 144.95269},
+{"stop": "D15", "name": "Batman's Hill", "street": "Collins Street", "area": "Docklands", "routes": "11 48", "near": "", "last_free": "", "x": 207, "y": 380, "lat": -37.82037, "lon": 144.94997},
+{"stop": "D16", "name": "Harbour Esplanade", "street": "Collins Street", "area": "Docklands", "routes": "11 48", "near": "", "last_free": "", "x": 152, "y": 380, "lat": -37.8211, "lon": 144.94749},
+{"stop": "D17", "name": "Collins Landing", "street": "Collins Street", "area": "Docklands", "routes": "11 48", "near": "", "last_free": "", "x": 70, "y": 380, "lat": -37.82154, "lon": 144.94519},
+{"stop": "D18", "name": "Victoria Harbour", "street": "Collins Street", "area": "Docklands", "routes": "11 48", "near": "Victoria Harbour", "last_free": "", "x": 28, "y": 350, "lat": -37.8205, "lon": 144.9428}
 ];
 const R=[
 {"route": "1", "streets": "Swanston St", "end_a": "Stop 8, La Trobe St", "end_b": "Stop 13, Federation Square"},
@@ -169,7 +178,8 @@ const names=[['Swanston St',690,232],['Elizabeth St',502,262],['William St',464,
 const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
 const mk=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;return e};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-let sel=null;
+let sel=null,near=null;
+const far=d=>d<1000?`about ${Math.max(10,Math.round(d/10)*10)} m`:`about ${(d/1000).toFixed(1)} km`;
 const ok=s=>{const r=$('rt').value,q=$('q').value.trim().toLowerCase();return(!r||s.routes.split(' ').includes(r))&&(!q||('stop '+[s.stop,s.name,s.street,s.area,s.near].join(' ')).toLowerCase().includes(q))};
 const v=$('svg');let g='';for(let i=0;i<=1000;i+=50)g+=`M${i},0V540`;for(let i=0;i<=540;i+=45)g+=`M0,${i}H1000`;
 v.append(mk('path',{d:g,stroke:'#fff','stroke-opacity':.07}));
@@ -179,7 +189,7 @@ S.forEach(s=>{const n=mk('g',{class:'st',transform:`translate(${s.x},${s.y})`,ta
  n.append(mk('circle',{r:14.5,fill:s.last_free?'#ffc53d':'#fff',stroke:'#0b2f66','stroke-width':2}),mk('text',{'text-anchor':'middle',dy:'.35em',fill:'#0b2f66','font-weight':700,'font-size':s.stop.length>2?12:14},s.stop));
  n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(s)}});s.n=n;v.append(n)});
 v.addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(v.getScreenCTM().inverse());let b=null,m=34;S.filter(ok).forEach(s=>{const d=Math.hypot(s.x-p.x,s.y-p.y);if(d<m){m=d;b=s}});b?show(b):hide()});
-function show(s){hide();sel=s;s.n.classList.add('on');$('sn').textContent=`Stop ${s.stop}, ${s.name}`;$('sr').textContent=`${s.street}. ${s.routes.includes(' ')?'Routes':'Route'} ${s.routes.split(' ').join(', ')}`;$('sx').textContent=(s.near?`Near ${s.near}. `:'')+(s.last_free?'Last free stop on some routes.':'');$('sheet').hidden=false;document.body.classList.add('open')}
+function show(s){hide();sel=s;s.n.classList.add('on');$('sn').textContent=`Stop ${s.stop}, ${s.name}`;$('sr').textContent=`${s.street}. ${s.routes.includes(' ')?'Routes':'Route'} ${s.routes.split(' ').join(', ')}`;$('sx').textContent=(s.near?`Near ${s.near}. `:'')+(s.last_free?'Last free stop on some routes.':'');$('sd').replaceChildren();if(near&&near[0].s===s){$('sn').textContent='Nearest: '+$('sn').textContent;$('sd').append(`${far(near[0].d).replace('a','A')} away. `);if(s.lat){const a=el('a','','Walking directions');a.href=`https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${s.lat},${s.lon}`;a.target='_blank';a.rel='noopener';$('sd').append(a)}$('sd').append(el('span','mut also',' Next closest: '+near.slice(1,3).map(n=>`stop ${n.s.stop} on ${n.s.street} (${far(n.d)})`).join(', ')+'.'))}$('sheet').hidden=false;document.body.classList.add('open')}
 function hide(){if(sel)sel.n.classList.remove('on');sel=null;$('sheet').hidden=true;document.body.classList.remove('open')}
 $('cl').onclick=hide;addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 R.forEach(r=>$('rt').add(new Option('Route '+r.route,r.route)));
@@ -190,10 +200,31 @@ function draw(){
  $('list').replaceChildren(...[...G].map(([k,a])=>{const d=el('div','grp'),u=el('ul');d.append(el('h3','',k),u);a.forEach(s=>{const l=el('li'),b=el('button','row'+(s.last_free?' e':'')),t=el('span','',s.name);b.type='button';t.append(el('small','','Routes '.slice(0,s.routes.includes(' ')?7:5)+(s.routes.includes(' ')?'':' ')+s.routes.split(' ').join(', ')));b.append(el('b','',s.stop),t);b.onclick=()=>show(s);l.append(b);u.append(l)});return d}));
  const r=$('rt').value;$('routes').replaceChildren(...R.filter(x=>!r||x.route===r).map(x=>{const l=el('li'),d=el('div');d.append(...(x.end_a===x.end_b?[el('span','',x.end_a)]:[el('span','',x.end_a),el('span','','to '+x.end_b)]),el('span','mut',x.streets));l.append(el('b','',x.route),d);return l}));
 }
-$('q').oninput=draw;$('rt').onchange=()=>{draw();const f=S.filter(ok);if(f.length&&f.length<S.length)go(f.reduce((a,s)=>a+s.x,0)/f.length)};
+const reset=()=>{if(near){near=null;pin.remove();$('lt').textContent='Find my nearest stop';$('lm').textContent='';hide()}};
+$('q').oninput=()=>{reset();draw()};$('rt').onchange=()=>{reset();draw();const f=S.filter(ok);if(f.length&&f.length<S.length)go(f.reduce((a,s)=>a+s.x,0)/f.length)};
 const go=x=>{const c=$('scr');c.scrollTo({left:x/1000*v.getBoundingClientRect().width-c.clientWidth/2})};
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>go(b.dataset.x==='1'?640:150));
 draw();go(640);
+// Nearest stop: runs on this device only.
+const pin=mk('g',{id:'pin'});
+function mark(){pin.remove();pin.replaceChildren();if(!near)return;const s=near[0].s,d=mk('g',{class:'drop'});
+ d.append(mk('path',{d:'M0,0C0,0 17,-22 17,-33A17,17 0 0 0 -17,-33C-17,-22 0,0 0,0Z',fill:'#e8412a',stroke:'#fff','stroke-width':2.5}),mk('circle',{cy:-33,r:6.5,fill:'#fff'}));
+ pin.setAttribute('transform',`translate(${s.x},${s.y-9})`);pin.append(d);v.append(pin)}
+const say=(m,b)=>{$('lm').textContent=m;$('lt').textContent=b||'Find my nearest stop';$('loc').disabled=false};
+function found(p){const a=p.coords.latitude,o=p.coords.longitude,k=Math.PI/180;
+ near=S.filter(s=>s.lat&&ok(s)).map(s=>({s,d:6371000*Math.hypot((s.lat-a)*k,(s.lon-o)*k*Math.cos(a*k))})).sort((x,y)=>x.d-y.d);
+ if(!near.length){near=null;mark();return say('No stops match your search or route. Clear them and try again.')}
+ const n=near[0],r=$('rt').value;mark();
+ let m=r?`Closest free stop on route ${r}.`:'';
+ if(n.d>1500)m=`You're ${far(n.d)} from the free zone. This is the closest free stop.`;
+ else if(p.coords.accuracy>150)m=`Your location is only accurate to ${far(p.coords.accuracy)}, so check the next closest stops too.`;
+ say(m,'Update my nearest stop');show(n.s);go(n.s.x);
+ if(m)$('sd').prepend(el('span','also',m));
+ const y=n.s.n.getBoundingClientRect(),top=document.querySelector('.bar').offsetHeight,bot=innerHeight-$('sheet').offsetHeight;scrollBy(0,y.top-(top+bot)/2);}
+function find(){if(!navigator.geolocation)return say("This browser can't share your location.");
+ $('loc').disabled=true;$('lt').textContent='Finding you…';$('lm').textContent='';
+ navigator.geolocation.getCurrentPosition(found,e=>say(e.code===1?'Location is blocked. Allow it for this site in your browser settings, then try again.':"Couldn't get your location. Move somewhere with a clearer view of the sky and try again."),{enableHighAccuracy:true,timeout:15000,maximumAge:15000})}
+$('loc').onclick=find;
 }
 </script>
 </body></html>
