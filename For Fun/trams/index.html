@@ -330,7 +330,7 @@ const on=(s,r)=>!r||s.routes.split(' ').includes(r);
 const rts=s=>(s.routes.includes(' ')?'Routes ':'Route ')+s.routes.split(' ').join(', ');
 const where=s=>s.near+(s.also?', '+s.also:'');
 const place=s=>{const p=el('p','lm'),i=mk('svg',{class:'ic',viewBox:'0 0 24 24','aria-hidden':'true'});i.append(mk('path',{d:IC[s.icon]}));p.append(i,el('span','',where(s)));return p};
-let show1=null,cur=null,near=null,note='',hot='',part=1,tapped=null;
+let cur=null,near=null,note='',hot='',part=1,tapped=null;
 
 // Map: one drawing, shown whole or cropped to the part that matters.
 const v=mk('svg',{id:'svg',role:'group','aria-label':'Schematic map of free tram stops, not to scale'});
@@ -347,18 +347,16 @@ const box=(b,crop)=>{v.setAttribute('viewBox',b.join(' '));v.classList.toggle('c
  v.querySelectorAll('.nm').forEach((e,i)=>{const n=names[i];e.classList.toggle('out',!(inn(n[1],n[2],3)&&inn(n[1]+n[0].length*7,n[2],0)))});
  v.querySelectorAll('.ln').forEach((e,i)=>e.classList.toggle('out',crop&&(lines[i].every(p=>p[0]>x+w)||lines[i].every(p=>p[0]<x))));
  pin.classList.toggle('out',!!near&&!inn(near[0].s.x,near[0].s.y,13))};
-v.addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(v.getScreenCTM().inverse());let b=null,m=34;S.filter(s=>(show1?show1.has(s.i):on(s,hot))&&!s.n.classList.contains('out')).forEach(s=>{const d=Math.hypot(s.x-p.x,s.y-p.y);if(d<m){m=d;b=s}});if(b)tap(b)});
+v.addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(v.getScreenCTM().inverse());let b=null,m=34;S.filter(s=>on(s,hot)&&!s.n.classList.contains('out')).forEach(s=>{const d=Math.hypot(s.x-p.x,s.y-p.y);if(d<m){m=d;b=s}});if(b)tap(b)});
 function tap(s){if(location.hash==='#map'){tapped=s;map()}else open(s)}
-function map(){$('mh').append(v);S.forEach(s=>s.n.classList.toggle('off',show1?!show1.has(s.i):!on(s,hot)));
- let wide=innerWidth>=760;$('parts').hidden=!!show1;
- if(show1&&!wide){const a=[...show1].map(i=>S[i]),x=a.map(s=>s.x),y=a.map(s=>s.y),c=[Math.min(...x)-45,Math.min(...y)-55,0,0];c[2]=Math.max(...x)+45-c[0];c[3]=Math.max(...y)+35-c[1];if(c[2]<230){c[0]-=(230-c[2])/2;c[2]=230}if(c[3]<230){c[1]-=(230-c[3])/2;c[3]=230}box(c,true)}
- else box(wide?[0,0,1000,540]:PARTS[part],!wide);mark(tapped);if(show1)ends.forEach(i=>S[i].n.classList.add('on'));
- $('mt').textContent=show1?'Your trip':hot?`Free stops on route ${hot}`:'Every free stop';
+function map(){$('mh').append(v);S.forEach(s=>s.n.classList.toggle('off',!on(s,hot)));
+ const wide=innerWidth>=760;box(wide?[0,0,1000,540]:PARTS[part],!wide);mark(tapped);
+ $('mt').textContent=hot?`Free stops on route ${hot}`:'Every free stop';
  document.querySelectorAll('#parts button').forEach((b,i)=>b.setAttribute('aria-pressed',i===part));
  const p=$('panel');p.replaceChildren();
  if(tapped){const h=el('p','',`Stop ${tapped.stop}, ${tapped.name}`),r=el('p','mut o',`${tapped.street}. ${rts(tapped)}`);p.append(h,place(tapped),r)}
  else{const k=el('p','key');[['','Free stop'],['e','Last free stop on some routes']].forEach(([c,t])=>{const s=el('span'),i=el('i',c);s.append(i,t);k.append(s)});p.append(el('p','','Tap a stop to see what it\'s near.'),k)}
- if(hot||show1){const b=el('button','','Show all stops');b.type='button';b.style.cssText='text-decoration:underline;height:32px';b.onclick=()=>{hot='';show1=null;tapped=null;map()};if(!tapped)p.lastChild.remove(),p.append(b)}}
+ if(hot){const b=el('button','','Show all stops');b.type='button';b.style.cssText='text-decoration:underline;height:32px';b.onclick=()=>{hot='';tapped=null;map()};if(!tapped)p.lastChild.remove(),p.append(b)}}
 document.querySelectorAll('#parts button').forEach((b,i)=>b.onclick=()=>{part=i;tapped=null;map()});
 
 // One stop per screen.
@@ -405,7 +403,7 @@ $('loc').onclick=()=>{if(!navigator.geolocation)return say("This browser can't s
  navigator.geolocation.getCurrentPosition(found,e=>say(e.code===1?'Location is blocked. Allow it for this site in your browser settings, then try again.':"Couldn't get your location. Try again with a clearer view of the sky."),{enableHighAccuracy:true,timeout:15000,maximumAge:15000})};
 
 // Trip finder: landmark to landmark, or from where you are.
-let from=null,to=null,side='to',pgn=0,cat='',me=null,plan=null,ends=[];
+let from=null,to=null,side='to',pgn=0,cat='',me=null,plan=null;
 const mname=x=>x===null?'':M[x].name;
 function go(){$('gfv').textContent=from===null?'My location':mname(from);$('gtv').textContent=to===null?'Choose a landmark':mname(to);$('gtv').className=to===null?'no':''}
 const pickFor=s=>{side=s;pgn=0;cat='';$('pq').value='';location.hash='pick'};
@@ -447,11 +445,16 @@ const same=x=>[...new Set(rides.filter(y=>y.a===x.a&&y.b===x.b&&y.path.length<=x
 const call=(a,x)=>a.length>4?`any ${S[x.a].street} tram`:(a.length>1?'':'')+list(a);
 const list=a=>a.length>1?a.slice(0,-1).join(', ')+' or '+a[a.length-1]:a[0];
 const way=x=>{const a=S[x.a],b=S[x.next],k=Math.cos(a.lat*Math.PI/180),n=b.lat-a.lat,e=(b.lon-a.lon)*k;return Math.abs(n)>Math.abs(e)?(n>0?'north':'south'):(e>0?'east':'west')};
+// Names Google Maps can place without guessing.
+const GN={'80 Collins':'80 Collins Street','The Goods Shed':'The Goods Shed, Collins Street, Docklands','Victoria Harbour':'Victoria Harbour, Docklands','Parliament House':'Parliament House, Spring Street','Chinatown':'Chinatown, Little Bourke Street'};
+const gname=x=>(GN[M[x].name]||M[x].name)+', Melbourne VIC, Australia';
 function trip(){if(!plan)return location.replace('#go');const L=$('tl'),A=$('ta'),g=plan.legs||[],a=g.length?same(g[0]):[];L.replaceChildren();A.replaceChildren();
  $('tk').textContent=`${from===null?'My location':mname(from)} to ${mname(to)}`;
  const btn=(t,f)=>{const b=el('button','pill',t);b.type='button';b.onclick=f;A.append(b)};
+ const gmap=mode=>{const l=el('a','pill','Show on map');l.style.textDecoration='none';l.target='_blank';l.rel='noopener';
+  l.href='https://www.google.com/maps/dir/?api=1'+(from===null?'':'&origin='+encodeURIComponent(gname(from)))+'&destination='+encodeURIComponent(gname(to))+'&travelmode='+mode;A.append(l)};
  if(plan.quick){$('tt').textContent=`Walk, it's about ${Math.max(2,Math.round(plan.foot))} min`;L.append(el('p','','That is likely quicker than waiting for a tram.'));
-  if(g.length)btn('Show the tram anyway',()=>{plan.quick=false;trip()});return}
+  gmap('walking');if(g.length)btn('Show the tram',()=>{plan.quick=false;trip()});return}
  $('tt').textContent=g.length>1?`${a.length>4?'A':'Tram '}${call(a,g[0]).replace(/^a/,'')}, then ${call(same(g[1]),g[1])}`:`Take ${a.length>4?'':'tram '}${call(a,g[0])}`;
  const row=(c,t,s)=>{const d=el('div','leg '+c),x=el('div','',t);if(s)x.append(el('small',c?'':'o',s));d.append(el('i'),x);L.append(d)};
  const stopAt=s=>`Stop ${s.stop}, ${s.name}`;
@@ -461,7 +464,7 @@ function trip(){if(!plan)return location.replace('#go');const L=$('tl'),A=$('ta'
   row('ride',(r.length>4?`Tram ${list(r)}. `:'')+(signs.length===1?`Marked ${signs[0]}, heading ${way(x)}`:`Heading ${way(x)}`)+`. ${n} ${n===1?'stop':'stops'}.`);
   if(i<g.length-1){const m=metres(e,S[g[1].a]);row(m<20?'':'walk',`Change at stop ${e.stop}, ${e.name}`,m<20?'Same stop, next tram':'');if(m>=20)L.lastChild.lastChild.append(el('small','',`Walk ${far(m)} to the next stop`))}
   else {const w=gap(to,x.b);row('last',stopAt(e),w>60?`Get off, then walk ${far(w)} to ${mname(to)}`:`Get off here for ${mname(to)}`)}});
- btn('Show on map',()=>{show1=new Set(g.flatMap(x=>x.path));ends=[g[0].a,g[g.length-1].b];tapped=null;near=null;hot='';keep=true;location.hash='map'});
+ gmap('transit');
  btn('Return trip',()=>{if(from===null){$('gm').textContent='Pick where you want to go back to.';from=to;to=null;location.hash='go'}else{[from,to]=[to,from];work();trip()}})}
 $('gg').onclick=()=>{const m=$('gm'),b=$('gg');m.textContent='';if(to===null)return pickFor('to');
  if(from===to)return m.textContent='Pick two different places.';
@@ -474,7 +477,7 @@ $('gg').onclick=()=>{const m=$('gm'),b=$('gg');m.textContent='';if(to===null)ret
 
 // Screens
 const V={go,pick,trip,near(){},map,stops,routes,stop,info(){}};
-function show(){let h=location.hash.slice(1);if(!V[h])h='go';if(h==='map'&&!keep){hot='';show1=null}keep=false;
+function show(){let h=location.hash.slice(1);if(!V[h])h='go';if(h==='map'&&!keep)hot='';keep=false;
  document.querySelectorAll('.v').forEach(e=>e.hidden=e.id!==h);
  document.querySelectorAll('nav a').forEach(a=>{const c=a.hash.slice(1)===({stop:near?'near':'stops',routes:'info',pick:'go',trip:'go'}[h]||h);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  document.querySelector('main').scrollTop=0;V[h]()}
