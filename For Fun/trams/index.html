@@ -75,7 +75,7 @@ nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
 .tabs{display:flex;gap:22px;flex:none}
 .tabs button{height:44px;font-size:15px;color:var(--mut);border-bottom:1px solid transparent}
 .tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
-@media(min-width:760px){#parts{display:none}}
+@media(min-width:760px) and (min-height:521px){#parts{display:none}}
 #panel{flex:none;height:98px;border-top:1px solid var(--line);padding-top:8px;overflow:hidden}
 #panel>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mut)}
@@ -113,8 +113,52 @@ nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
 #info ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(10px,2.2vh,20px)}
 #info li{display:grid;grid-template-columns:24px 1fr;gap:14px;align-items:start;max-width:60ch}
 #info .fine{font-size:13px;color:var(--mut);max-width:70ch}
-@media(max-height:480px){#list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-content:start}#list li{background:none!important}#panel{height:52px}#panel .o{display:none}#go .art{display:none}}
 @media(max-height:660px){.leg div{font-size:15px;padding-bottom:6px}.leg.ride div{font-size:14px}.leg .o{display:none}#tl{margin:10px 0 4px}#trip h1{font-size:23px}#info li{font-size:15px}#info .fine{font-size:12.5px;line-height:1.35}#info,#near{gap:12px}}
+/* Phone held sideways: menu on the left, two columns, still no scrolling. */
+@media(min-width:540px) and (max-height:520px){
+body{flex-direction:row}
+nav{order:-1;grid-template-columns:none;grid-template-rows:repeat(5,1fr);width:calc(68px + env(safe-area-inset-left));padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);border-top:0;border-right:1px solid var(--line)}
+nav a{height:auto;min-height:0;font-size:12px;line-height:1.2;margin:0 -1px 0 0;border-top:0;border-right:2px solid transparent}
+main{padding:calc(10px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) 20px}
+h1{font-size:25px}
+.v{display:grid;max-width:none;gap:0 28px!important;align-content:stretch;justify-content:stretch!important}
+#go,#near{grid-template-columns:1fr 1fr;align-content:center;row-gap:10px!important}
+#go{grid-template-rows:auto auto auto}
+#go .art{grid-column:1;grid-row:1/3;align-self:end;max-height:34vh}#go h1{grid-column:1;grid-row:3;align-self:start}
+#go .ask{grid-column:2;grid-row:1}#go .pill{grid-column:2;grid-row:2}#go #gm{grid-column:2;grid-row:3;min-height:42px;font-size:14px}
+.ask>button:not(#gx){min-height:50px}.pill{min-height:46px}
+#near h1{grid-row:1/3;align-self:center}#near p{grid-column:2}
+#pick,#stops{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr);align-items:center}
+#pick .head,#stops .head{grid-column:1;grid-row:1}#pq,#q{grid-column:2;grid-row:1}#pf,#pg{grid-column:3;grid-row:1;font-size:13px;max-width:9em}
+#pc{grid-column:1/-1;grid-row:2;max-width:none;justify-content:flex-start;gap:26px}#pc button{height:38px}
+.plist,#list{grid-column:1/-1;grid-row:3;align-self:stretch;margin:4px 0 0}
+.plist{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-content:start}.plist li{min-width:0}
+#list{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(46px,64px);gap:0 28px;align-content:start}
+#list li,#list:not(.found) li{min-height:0;background:none!important}
+#map{grid-template-columns:minmax(0,1fr) 208px;grid-template-rows:auto auto minmax(0,1fr)}
+#map h1{grid-column:2;grid-row:1;font-size:22px}#parts{grid-column:2;grid-row:2;flex-wrap:wrap;gap:0 18px}#parts button{height:38px}
+#map .host{grid-column:1;grid-row:1/4;align-self:stretch}
+#panel{grid-column:2;grid-row:3;height:auto;align-self:stretch;font-size:15px;line-height:1.3;margin-top:6px}#panel>*{white-space:normal}#panel .mut{font-size:14px}#panel .key{font-size:13px}
+#trip{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}
+#tk,#trip h1,#ta{grid-column:1}#ta{grid-row:4}#tl{grid-column:2;grid-row:1/5;margin:0;justify-content:center;align-self:stretch}
+#trip h1{font-size:25px}.two .pill{font-size:15px}.pill{white-space:nowrap}
+.head select{font-size:23px}#pt{white-space:nowrap}
+#routes{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+#routes .head,#rs,#rm{grid-column:1}#rm{align-self:end}.line{grid-column:2;grid-row:1/4;margin:0;max-height:none;align-self:stretch}
+#stop{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}
+#k,#st,#facts,#act{grid-column:1}#st{font-size:23px;margin:0 0 4px!important}#facts{align-content:start;font-size:15px;line-height:1.3;gap:3px}#facts .lm{font-size:15px}#facts .mut{font-size:14px}
+#stop .host{grid-column:2;grid-row:1/5;margin:0;max-height:none;border:0;border-left:1px solid var(--line);align-self:stretch}
+#info{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-content:center!important;grid-template-rows:auto auto auto}
+#info h1,#info p{grid-column:1}#info ol{grid-column:2;grid-row:1/4;align-self:center}#info li{font-size:15px;line-height:1.35}#info .fine{font-size:12.5px;line-height:1.35}
+}
+@media(min-width:540px) and (max-width:799px) and (max-height:520px){
+#map{grid-template-columns:minmax(0,1fr) 178px;gap:0 16px!important}#map h1{font-size:20px}#parts{gap:0 14px}#parts button{height:32px;font-size:14px}
+#pick,#stops{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:0 16px!important}#pf,#pg{font-size:12px;max-width:5.6em}.head select{font-size:20px}
+.pill{font-size:15px;padding:0 10px}.two{gap:8px}.two .pill{font-size:14px}#gt span,#gf span{font-size:15px}.ask>button:not(#gx){grid-template-columns:40px 1fr;padding:0 48px 0 14px}
+#trip{grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:0 20px!important}#trip h1{font-size:22px}
+}
+@media(min-width:540px) and (max-width:640px) and (max-height:520px){.two .pill{font-size:13px;padding:0 2px}.head select{font-size:16px;padding-right:18px}.leg div{line-height:1.18!important}}
+@media(min-width:540px) and (max-height:310px){#tl{margin:0}.leg{gap:10px}.leg div{line-height:1.22}#go .art{display:none}#go h1{grid-row:1/3;align-self:center}.leg div{font-size:14px;padding-bottom:2px}.leg.ride div,.leg small{font-size:12.5px}#facts .far{display:none}#info .fine{font-size:12px;line-height:1.3}#info ol{gap:8px}}
 </style>
 </head>
 <body>
@@ -145,7 +189,7 @@ nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
 </section>
 <section class="v" id="map" hidden>
 <h1 id="mt">Every free stop</h1>
-<div class="tabs" id="parts"><button type="button" data-p="0">Docklands</button><button type="button" data-p="1">City west</button><button type="button" data-p="2">City east</button></div>
+<div class="tabs" id="parts"></div>
 <div class="host" id="mh"></div>
 <div id="panel" aria-live="polite"></div>
 </section>
@@ -341,23 +385,26 @@ S.forEach((s,i)=>{s.i=i;const n=s.n=mk('g',{class:'st'+(s.last_free?' e':''),tra
  n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(s)}});v.append(n)});
 const pin=mk('g',{id:'pin'});pin.append(mk('path',{d:'M0,0C0,0 17,-22 17,-33A17,17 0 0 0 -17,-33C-17,-22 0,0 0,0Z'}),mk('circle',{cy:-33,r:6}));
 const mark=s=>{S.forEach(x=>x.n.classList.toggle('on',x===s));if(near){pin.setAttribute('transform',`translate(${near[0].s.x},${near[0].s.y-9})`);v.append(pin)}else pin.remove()};
-const PARTS=[[2,70,350,440],[272,2,352,536],[640,60,350,478]];
+const DOCK=[2,70,350,440],UP=[['Docklands',DOCK],['City west',[272,2,352,536]],['City east',[640,60,350,478]]],
+ SIDE=[['Docklands',DOCK],['City north',[280,10,710,286]],['City south',[280,288,710,246]]],
+ QUAD=[['Docklands',DOCK],['North west',[272,8,352,288]],['North east',[640,60,350,236]],['South west',[272,290,352,246]],['South east',[640,290,350,246]]];
+const low=()=>innerWidth>=540&&innerHeight<=520,big=()=>innerWidth>=760&&innerHeight>520,parts=()=>low()?innerWidth<800?QUAD:SIDE:UP;
+const inside=(s,b)=>s.x>=b[0]+13&&s.x<=b[0]+b[2]-13&&s.y>=b[1]+13&&s.y<=b[1]+b[3]-13;
 const box=(b,crop)=>{v.setAttribute('viewBox',b.join(' '));v.classList.toggle('crop',crop);
  const [x,y,w,h]=b,inn=(a,c,m)=>!crop||a>=x+m&&a<=x+w-m&&c>=y+m&&c<=y+h-m;S.forEach(s=>s.n.classList.toggle('out',!inn(s.x,s.y,13)));
  v.querySelectorAll('.nm').forEach((e,i)=>{const n=names[i];e.classList.toggle('out',!(inn(n[1],n[2],3)&&inn(n[1]+n[0].length*7,n[2],0)))});
- v.querySelectorAll('.ln').forEach((e,i)=>e.classList.toggle('out',crop&&(lines[i].every(p=>p[0]>x+w)||lines[i].every(p=>p[0]<x))));
+ v.querySelectorAll('.ln').forEach((e,i)=>e.classList.toggle('out',crop&&(lines[i].every(p=>p[0]>x+w)||lines[i].every(p=>p[0]<x)||lines[i].every(p=>p[1]>y+h)||lines[i].every(p=>p[1]<y))));
  pin.classList.toggle('out',!!near&&!inn(near[0].s.x,near[0].s.y,13))};
 v.addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(v.getScreenCTM().inverse());let b=null,m=34;S.filter(s=>on(s,hot)&&!s.n.classList.contains('out')).forEach(s=>{const d=Math.hypot(s.x-p.x,s.y-p.y);if(d<m){m=d;b=s}});if(b)tap(b)});
 function tap(s){if(location.hash==='#map'){tapped=s;map()}else open(s)}
 function map(){$('mh').append(v);S.forEach(s=>s.n.classList.toggle('off',!on(s,hot)));
- const wide=innerWidth>=760;box(wide?[0,0,1000,540]:PARTS[part],!wide);mark(tapped);
+ const wide=big(),P=parts();part=Math.min(part,P.length-1);if(!wide&&tapped&&!inside(tapped,P[part][1]))part=Math.max(0,P.findIndex(p=>inside(tapped,p[1])));box(wide?[0,0,1000,540]:P[part][1],!wide);mark(tapped);
  $('mt').textContent=hot?`Free stops on route ${hot}`:'Every free stop';
- document.querySelectorAll('#parts button').forEach((b,i)=>b.setAttribute('aria-pressed',i===part));
+ $('parts').replaceChildren(...P.map(([n],i)=>{const b=el('button','',n);b.type='button';b.setAttribute('aria-pressed',i===part);b.onclick=()=>{part=i;tapped=null;map()};return b}));
  const p=$('panel');p.replaceChildren();
  if(tapped){const h=el('p','',`Stop ${tapped.stop}, ${tapped.name}`),r=el('p','mut o',`${tapped.street}. ${rts(tapped)}`);p.append(h,place(tapped),r)}
  else{const k=el('p','key');[['','Free stop'],['e','Last free stop on some routes']].forEach(([c,t])=>{const s=el('span'),i=el('i',c);s.append(i,t);k.append(s)});p.append(el('p','','Tap a stop to see what it\'s near.'),k)}
  if(hot){const b=el('button','','Show all stops');b.type='button';b.style.cssText='text-decoration:underline;height:32px';b.onclick=()=>{hot='';tapped=null;map()};if(!tapped)p.lastChild.remove(),p.append(b)}}
-document.querySelectorAll('#parts button').forEach((b,i)=>b.onclick=()=>{part=i;tapped=null;map()});
 
 // One stop per screen.
 function open(s){cur=s;if(near&&near[0].s!==s){near=null}location.hash==='#stop'?stop():location.hash='stop'}
@@ -367,14 +414,14 @@ function stop(){if(!cur)return location.replace('#near');const s=cur,n=near;
  $('sh').append(v);S.forEach(x=>x.n.classList.remove('off'));mark(s);
  const h=$('sh'),w=Math.max(300,Math.min(600,h.clientWidth/1.3)),t=Math.max(150,Math.min(300,w*h.clientHeight/Math.max(1,h.clientWidth)));box([s.x-w/2,s.y-t/2-14,w,t],true);
  const a=$('act');a.replaceChildren();
- if(n){f.append(el('p','',note||`${far(n[0].d).replace('a','A')} away.`));f.append(el('p','mut','Next closest: '+n.slice(1,2).map(x=>`stop ${x.s.stop} on ${x.s.street}, ${far(x.d)}`)+'.'))}
+ if(n){f.append(el('p','',note||`${far(n[0].d).replace('a','A')} away.`));f.append(el('p','mut far','Next closest: '+n.slice(1,2).map(x=>`stop ${x.s.stop} on ${x.s.street}, ${far(x.d)}`)+'.'))}
  if(s.lat){const l=el('a','pill','Walking directions');l.style.textDecoration='none';l.href=`https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${s.lat},${s.lon}`;l.target='_blank';l.rel='noopener';a.append(l)}}
 
 // One street per screen; search results are paged too.
 const G=new Map();S.forEach(s=>{const k=s.street+(s.area==='Docklands'&&/Collins|La Trobe|Flinders/.test(s.street)?', Docklands':'');G.has(k)||G.set(k,[]);G.get(k).push(s)});
 const K=[...G.keys()];K.forEach((k,i)=>$('street').add(new Option(k,i)));const res=new Option('Search results',-1);res.hidden=true;$('street').add(res);let si=0,pi=0;
 function stops(){const q=$('q').value.trim().toLowerCase(),L=$('list');let a,t;
- if(q){$('street').value=-1;const f=S.filter(s=>('stop '+[s.stop,s.name,s.street,s.area,s.near,s.also].join(' ')).toLowerCase().includes(q)),n=Math.max(3,Math.floor(L.clientHeight/62)),c=Math.max(1,Math.ceil(f.length/n));pi=(pi+c)%c;a=f.slice(pi*n,pi*n+n);t=f.length?`${f.length} ${f.length===1?'match':'matches'}`+(c>1?`, page ${pi+1} of ${c}`:''):'No free stop matches. It may be outside the zone.'}
+ if(q){$('street').value=-1;const f=S.filter(s=>('stop '+[s.stop,s.name,s.street,s.area,s.near,s.also].join(' ')).toLowerCase().includes(q)),n=low()?2*Math.max(2,Math.floor(L.clientHeight/48)):Math.max(3,Math.floor(L.clientHeight/62)),c=Math.max(1,Math.ceil(f.length/n));pi=(pi+c)%c;a=f.slice(pi*n,pi*n+n);t=f.length?`${f.length} ${f.length===1?'match':'matches'}`+(c>1?`, page ${pi+1} of ${c}`:''):'No free stop matches. It may be outside the zone.'}
  else{a=G.get(K[si]);$('street').value=si;t=`Street ${si+1} of ${K.length}`}
  L.classList.toggle('found',!!q);$('pg').textContent=t;
  L.replaceChildren(...a.map(s=>{const l=el('li'),b=el('button','row'+(s.last_free?' e':'')),d=el('span');b.type='button';d.append(el('span','t',s.name),el('span','',q?`On ${s.street}, near ${s.near}`:'Near '+where(s)));b.append(el('b','',s.stop),d);b.onclick=()=>{near=null;open(s)};l.append(b);return l}))}
@@ -390,20 +437,21 @@ function routes(){const r=R[ri],n=S.filter(s=>on(s,r.route)).length,all=r.end_a=
  $('rl').replaceChildren(...(all?[mid]:[end(r.end_a),mid,end(r.end_b)]))}
 const step=d=>{ri=(ri+d+R.length)%R.length;routes()};
 $('rp').onclick=()=>step(-1);$('rn').onclick=()=>step(1);$('route').onchange=e=>{ri=+e.target.value;routes()};
-$('rm').onclick=()=>{hot=R[ri].route;tapped=null;const c=PARTS.map(b=>S.filter(s=>on(s,hot)&&s.x>=b[0]&&s.x<=b[0]+b[2]).length);part=c.indexOf(Math.max(...c));keep=true;location.hash='map'};let keep=false;
+$('rm').onclick=()=>{hot=R[ri].route;tapped=null;const c=parts().map(p=>S.filter(s=>on(s,hot)&&inside(s,p[1])).length);part=c.indexOf(Math.max(...c));keep=true;location.hash='map'};let keep=false;
 
 // Nearest stop: worked out on this device only.
 const say=m=>{$('msg').textContent=m;$('lt').textContent='Find my nearest stop';$('loc').disabled=false};
 function found(p){const a=p.coords.latitude,o=p.coords.longitude,k=Math.PI/180;
  near=S.filter(s=>s.lat).map(s=>({s,d:6371000*Math.hypot((s.lat-a)*k,(s.lon-o)*k*Math.cos(a*k))})).sort((x,y)=>x.d-y.d);
  const d=near[0].d;note=d>1500?`You're ${far(d)} away, outside the free zone.`:p.coords.accuracy>150?`${far(d).replace('a','A')} away, but your location is only accurate to ${far(p.coords.accuracy)}.`:'';
- say('Your location stays on your device.');cur=near[0].s;const x=cur.x;part=x<272?0:x<640?1:2;tapped=cur;location.hash==='#stop'?stop():location.hash='stop'}
+ say('Your location stays on your device.');cur=near[0].s;tapped=cur;location.hash==='#stop'?stop():location.hash='stop'}
 $('loc').onclick=()=>{if(!navigator.geolocation)return say("This browser can't share your location.");
  $('loc').disabled=true;$('lt').textContent='Finding you…';
  navigator.geolocation.getCurrentPosition(found,e=>say(e.code===1?'Location is blocked. Allow it for this site in your browser settings, then try again.':"Couldn't get your location. Try again with a clearer view of the sky."),{enableHighAccuracy:true,timeout:15000,maximumAge:15000})};
 
 // Trip finder: landmark to landmark, or from where you are.
 let from=null,to=null,side='to',pgn=0,cat='',me=null,plan=null;
+const cols=e=>{const g=getComputedStyle(e);return g.display==='grid'?g.gridTemplateColumns.split(' ').length:1};
 const mname=x=>x===null?'':M[x].name;
 function go(){$('gfv').textContent=from===null?'My location':mname(from);$('gtv').textContent=to===null?'Choose a landmark':mname(to);$('gtv').className=to===null?'no':''}
 const pickFor=s=>{side=s;pgn=0;cat='';$('pq').value='';location.hash='pick'};
@@ -413,7 +461,7 @@ function pick(){$('pt').textContent=side==='to'?'Going to':'Starting from';const
  document.querySelectorAll('#pc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));
  let a=M.map((m,i)=>({m,i})).filter(({m,i})=>(!cat||cat.split(' ').includes(m.icon))&&m.name.toLowerCase().includes(q)&&i!==(side==='to'?from:to));
  if(side==='from'&&!q&&!cat)a.unshift({m:{name:'My location',icon:'pin'},i:null});
- const n=Math.max(3,Math.floor(L.clientHeight/48)),c=Math.max(1,Math.ceil(a.length/n));pgn=(pgn+c)%c;
+ const n=cols(L)*Math.max(2,Math.floor(L.clientHeight/48)),c=Math.max(1,Math.ceil(a.length/n));pgn=(pgn+c)%c;
  $('pf').textContent=a.length?`Page ${pgn+1} of ${c}`:'No landmark matches. Try a nearby street in Stops.';
  $('pp').hidden=$('pn').hidden=c<2;
  L.replaceChildren(...a.slice(pgn*n,pgn*n+n).map(({m,i})=>{const l=el('li'),b=el('button'),s=mk('svg',{class:'ic',viewBox:'0 0 24 24','aria-hidden':'true'});b.type='button';s.append(mk('path',{d:m.icon==='pin'?'M12 22s7.5-7.6 7.5-12.7a7.5 7.5 0 0 0-15 0C4.5 14.4 12 22 12 22zM12 11.900a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.200z':IC[m.icon]}));b.append(s,el('span','',m.name));
@@ -483,7 +531,7 @@ function show(){let h=location.hash.slice(1);if(!V[h])h='go';if(h==='map'&&!keep
  document.querySelector('main').scrollTop=0;V[h]()}
 addEventListener('hashchange',show);addEventListener('resize',()=>{keep=true;const h=location.hash.slice(1);if(V[h])V[h]();keep=false});
 // Swipe or arrow keys turn the page on the paged screens.
-const flip=d=>{const h=location.hash;if(h==='#stops')turn(d);else if(h==='#pick'){pgn+=d;pick()}else if(h==='#routes')step(d);else if(h==='#map'&&innerWidth<760){part=(part+d+3)%3;tapped=null;map()}};
+const flip=d=>{const h=location.hash;if(h==='#stops')turn(d);else if(h==='#pick'){pgn+=d;pick()}else if(h==='#routes')step(d);else if(h==='#map'&&!big()){part=(part+d+parts().length)%parts().length;tapped=null;map()}};
 let x0,y0;const m=document.querySelector('main');m.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
 m.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x0;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(t.clientY-y0))flip(dx<0?1:-1)},{passive:true});
 addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')flip(1);if(e.key==='ArrowLeft')flip(-1)});
