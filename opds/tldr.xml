@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:8a11ee9a-4bb0-5259-863b-600e32b4367e</id>
   <title>TLDR Pre-Market</title>
-  <updated>2026-12-25T23:08:11Z</updated>
+  <updated>2026-12-26T08:49:04Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/tldr.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>TLDR Pre-Market — Sat 26 Dec 2026</title>
+    <id>urn:uuid:246b9c01-473f-57bb-a3cf-b350c9edc781</id>
+    <updated>2026-12-25T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Cancelled Nvidia orders flood the secondhand GPU market, testing GPU-backed debt; Trump to sign a bill restricting advanced chip exports to China; OpenAI resumes an experimental model under tighter controls; Meta filing says staff knew its AI could cost publishers traffic.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-26.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>TLDR Pre-Market — Fri 25 Dec 2026</title>
     <id>urn:uuid:e70f18ec-db44-565e-902b-30d5ceb5fb7e</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>Anthropic launches Claude Opus 5.6/Sonnet 5.6 at flat prices; OpenAI opens Voyager with GPT-Ada and ships GPT-6.2 Cyber; Nvidia&#x27;s Huang vows to regain trust with stock 40% off peak; Google AI answers squeeze ad clicks.</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-23.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>TLDR Pre-Market — Tue 22 Dec 2026</title>
-    <id>urn:uuid:59ed670b-c5ce-5595-a20b-8e50ca9f4b68</id>
-    <updated>2026-12-21T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Anthropic tops $2T ahead of Monday&#x27;s Nasdaq-100 entry; Senate passes chip-export package, House vote due; Nvidia pauses compliant China chip sales; Block pays ~$1bn AML settlement.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-22.epub" type="application/epub+zip"/>
   </entry>
 </feed>
