@@ -50,8 +50,9 @@ button{cursor:pointer}
 .pill{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;width:100%;max-width:420px;border:1px solid var(--ink);border-radius:25px;padding:0 20px;flex:none}
 .pill .ic{stroke:var(--red)}.pill:disabled{color:var(--mut)}
 #info a{display:inline-block;padding:4px 0}
-nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);padding:0 max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left))}
+nav{flex:none;display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);padding:0 max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left))}
 nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:56px;font-size:13px;text-decoration:none;color:var(--mut);border-top:2px solid transparent;margin-top:-1px}
+@media(max-width:359px){nav{padding-inline:2px}nav a{font-size:12px}}
 nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
 /* near */
 #near{justify-content:center;gap:20px}
@@ -108,6 +109,20 @@ nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
 #stop .host{border-block:1px solid var(--line);margin:12px 0;max-height:420px}
 .facts{display:grid;gap:5px;flex:none}
 .facts .lm{font-size:17px}
+/* playgrounds */
+#play{gap:8px}#play .host{max-height:560px}
+#pm{position:absolute;inset:0;width:100%;height:100%;fill:var(--ink)}
+#pm .tl{fill:none;stroke:var(--mut);stroke-width:1;opacity:.55}
+#pm .zl{fill:var(--mut);font-size:12px;text-anchor:middle}
+#pm .pl{font-size:14px;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+#pm .g{cursor:pointer}#pm .g:focus{outline:none}
+#pm .g circle{fill:var(--bg);stroke:var(--ink);stroke-width:1.4}#pm .g .n{text-anchor:middle;font-size:14px}
+#pm .b circle{fill:var(--red);stroke:var(--red)}#pm .b .n{fill:var(--bg)}
+#pm .g:focus-visible circle{stroke:var(--red);stroke-width:3}
+#ground{gap:8px}#gn{font-size:clamp(23px,6.4vw,34px)}
+#ge{list-style:none;margin:4px 0;padding:0;flex:1;min-height:0;max-height:400px;display:flex;flex-direction:column}
+#ge li{flex:1 1 0;min-height:38px;display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);line-height:1.25}
+#ge .none{color:var(--mut)}#ge .none .ic{opacity:.45}
 /* info */
 #info{justify-content:center;gap:clamp(12px,3vh,26px)}
 #info ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(10px,2.2vh,20px)}
@@ -117,7 +132,7 @@ nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
 /* Phone held sideways: menu on the left, two columns, still no scrolling. */
 @media(min-width:540px) and (max-height:520px){
 body{flex-direction:row}
-nav{order:-1;grid-template-columns:none;grid-template-rows:repeat(5,1fr);width:calc(68px + env(safe-area-inset-left));padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);border-top:0;border-right:1px solid var(--line)}
+nav{order:-1;grid-template-columns:none;grid-template-rows:repeat(6,1fr);width:calc(68px + env(safe-area-inset-left));padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);border-top:0;border-right:1px solid var(--line)}
 nav a{height:auto;min-height:0;font-size:12px;line-height:1.2;margin:0 -1px 0 0;border-top:0;border-right:2px solid transparent}
 main{padding:calc(10px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) 20px}
 h1{font-size:25px}
@@ -148,6 +163,8 @@ h1{font-size:25px}
 #stop{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}
 #k,#st,#facts,#act{grid-column:1}#st{font-size:23px;margin:0 0 4px!important}#facts{align-content:start;font-size:15px;line-height:1.3;gap:3px}#facts .lm{font-size:15px}#facts .mut{font-size:14px}
 #stop .host{grid-column:2;grid-row:1/5;margin:0;max-height:none;border:0;border-left:1px solid var(--line);align-self:stretch}
+#play{grid-template-columns:minmax(0,.7fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}#play h1,#play p,#play .pill{grid-column:1}#play p{margin-top:8px;font-size:15px}#play .host{grid-column:2;grid-row:1/4;max-height:none;align-self:stretch}
+#ground{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}#ground .head,#gs,#gw,#ga{grid-column:1}#gn{font-size:21px}#gw{font-size:14px;line-height:1.3;align-content:start;padding-top:6px}#ge{grid-column:2;grid-row:1/5;margin:0;max-height:none;font-size:15px}#ge li:first-child{border:0}
 #info{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-content:center!important;grid-template-rows:auto auto auto}
 #info h1,#info p{grid-column:1}#info ol{grid-column:2;grid-row:1/4;align-self:center}#info li{font-size:15px;line-height:1.35}#info .fine{font-size:12.5px;line-height:1.35}
 }
@@ -208,13 +225,26 @@ h1{font-size:25px}
 <section class="v" id="stop" hidden>
 <p class="mut" id="k"></p><h1 id="st"></h1><div class="facts" id="facts"></div><div class="host" id="sh"></div><div id="act"></div>
 </section>
+<section class="v" id="play" hidden>
+<h1>Playgrounds like Buluk Park</h1>
+<p id="pw">Each has at least three of its five play features. After Buluk Park, 2 is the closest match.</p>
+<div class="host" id="ph"></div>
+<button type="button" class="pill" id="pb">See them one by one</button>
+</section>
+<section class="v" id="ground" hidden>
+<div class="head"><h1 id="gn"></h1><button type="button" id="gl" aria-label="Previous playground"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="gr" aria-label="Next playground"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<p class="mut" id="gs"></p>
+<ul id="ge"></ul>
+<div class="facts" id="gw"></div>
+<div id="ga"></div>
+</section>
 <section class="v" id="info" hidden>
 <h1>Stay in the zone, pay nothing</h1>
 <ol><li><i class="key"><i></i></i><span>Ride only between free stops and you don't need a myki.</span></li>
 <li><i class="key"><i class="e"></i></i><span>Going past a filled-in stop? On some routes that's the last free one, so touch on before you ride.</span></li>
 <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19zM12 10v4.500M12 17.300v.01"/></svg><span>Stops can close or move. Follow the signs at the stop.</span></li></ol>
 <p><a href="#routes">Look up a route by number</a></p>
-<p class="fine">Unofficial guide, December 2026. Zone limits are from the state's December 2019 table. Stop names are from public maps and lists. Landmarks were picked by hand. Distances are approximate, in a straight line. The trip finder skips the City Circle (35), which is daytime only and one way. <a href="https://transport.vic.gov.au/plan-a-journey/network-maps/melbourne-public-transport-maps">Official map</a></p>
+<p class="fine">Unofficial guide, December 2026. Zone limits are from the state's December 2019 table. Stop names, landmarks and playground details are from public sources and can change. Distances are approximate, in a straight line. The trip finder skips the City Circle (35), which is daytime only and one way. <a href="https://transport.vic.gov.au/plan-a-journey/network-maps/melbourne-public-transport-maps">Official map</a></p>
 </section>
 </main>
 <nav aria-label="Screens">
@@ -222,6 +252,7 @@ h1{font-size:25px}
 <a href="#near"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7.5-7.6 7.5-12.700a7.5 7.5 0 0 0-15 0C4.5 14.4 12 22 12 22z"/><circle cx="12" cy="9.3" r="2.6"/></svg>Nearest</a>
 <a href="#map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18M8 3v18M16 3v18"/></svg>Map</a>
 <a href="#stops"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18M11 6h9M11 12h9M11 18h9"/></svg>Stops</a>
+<a href="#play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h5v5M5 9h5M10 9c1 6 4 9 11 9M10 13v8M5 14h5M5 18.5h5"/></svg>Play</a>
 <a href="#info"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>Rules</a>
 </nav>
 <script>
@@ -523,15 +554,40 @@ $('gg').onclick=()=>{const m=$('gm'),b=$('gg');m.textContent='';if(to===null)ret
   if(d>1000)return done(`You're ${far(d)} from the free zone. Pick a starting landmark instead.`);done();work();location.hash='trip'},
   e=>done(e.code===1?'Location is blocked. Pick a starting landmark instead.':"Couldn't get your location. Pick a starting landmark instead."),{enableHighAccuracy:true,timeout:15000,maximumAge:15000})};
 
+// Playgrounds in the City of Melbourne that share at least three of Buluk Park's five play features, one of them water or music.
+const FT=[['water','Water play','M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z'],['cubby','Cubbies or towers','M4 21V10l8-6 8 6v11zM10 21v-6h4v6'],['climb','Climbing','M12 3L3 21M12 3l9 18M12 3v18M8.5 10h7M6 15.5h12'],['slide','Slides','M5 21V4h5v5M5 9h5M10 9c1 6 4 9 11 9M10 13v8M5 14h5'],['music','Music and sound','M9 18V5l11-2v13M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM20 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z']];
+const PG=[
+{n:'Buluk Park',a:-37.82037,o:144.9407,side:1,water:'Water troughs with six taps and sprays',cubby:'Small cubby houses with lookouts',climb:'Steps and ropes to climb',slide:'Metal slide',music:'Foot chimes and speaking tubes',more:'Shade, a big lawn, and toilets in the library next door.',go:'About 190 m from free stop D18 on Collins Street, trams 11 and 48.',q:'Buluk Park, Docklands'},
+{n:'Lincoln Square',a:-37.80245,o:144.96265,side:-1,water:'Water play',cubby:'Two timber cabins up in the trees',climb:'Rope bridge and balance beams',slide:'Slides',music:'Giant chimes and speaking tubes',more:'Lots of shade, barbecues and toilets.',go:'About 590 m from free stop 7 at Queen Victoria Market. It is outside the free zone.',q:'Lincoln Square Playground, Carlton'},
+{n:'Carlton Gardens',a:-37.8027,o:144.9709,side:0,cubby:'Maze, cubby and raised platforms',climb:'Climbing wall and frame',slide:'Slides',music:'Musical elements',more:'Sandpit, some shade and toilets.',go:'About 630 m from free stop 10 at Nicholson St & Victoria Pde, tram 30. It is outside the free zone.',q:'Carlton Gardens Playground, Carlton'},
+{n:'Ron Barassi Senior Park',s:'Ron Barassi',a:-37.81729,o:144.93362,side:0,water:'Pump, sprays and a channel you can dam',cubby:'Very tall climbing tower',climb:'Rope bridge and nets',slide:'Two big enclosed slides',more:'Large sandpit with a digger, and barbecues.',go:'About 530 m from free stop D11, Waterfront City, trams 70 and 86.',q:'Ron Barassi Senior Park, Docklands'},
+{n:'Point Park',a:-37.8232,o:144.9416,side:1,water:'Pump that runs down a creek into a sandpit',slide:'Double slide',music:'Musical flowers and a sound wall',more:'Barbecues and toilets. The river is close by, so stay near little ones.',go:'Across the river from the free zone, with no free stop beside it. Check the walk in the directions.',q:'Point Park, Docklands'},
+{n:'Royal Park Nature Play',s:'Royal Park',a:-37.795088,o:144.951239,side:1,water:'Pumps and sprays that run into a sandpit',climb:'Climbing forest of logs and ropes',slide:'Slides down a rocky slope',more:'Barbecues and toilets. Not fenced, and beside a busy road.',go:'About 1.2 km from the nearest free stop. Tram 59 runs past, but outside the free zone, so touch on.',q:'Royal Park Nature Play Playground, Parkville'}];
+const count=g=>FT.filter(f=>g[f[0]]).length;let gi=0;
+const GX=o=>(o-144.9275)*8790*1.0,GY=a=>(-37.7925-a)*11120,pm=mk('svg',{id:'pm',viewBox:'14 12 424 352',role:'group','aria-label':'Map of playgrounds like Buluk Park, north at the top'});
+for(const r in T)pm.append(mk('path',{class:'tl',d:'M'+T[r].q.map(i=>GX(S[i].lon).toFixed(1)+','+GY(S[i].lat).toFixed(1)).join('L')}));
+pm.append(mk('text',{class:'zl',x:GX(144.9628),y:GY(-37.8232)},'Free tram zone'));
+PG.forEach((g,i)=>{const e=mk('g',{class:'g'+(i?'':' b'),transform:`translate(${GX(g.o).toFixed(1)},${GY(g.a).toFixed(1)})`,tabindex:0,role:'button','aria-label':`${i+1}, ${g.n}, ${count(g)} of 5 features`});
+ e.append(mk('text',{class:'pl',x:g.side*17,y:g.side?5:-18,'text-anchor':g.side>0?'start':g.side<0?'end':'middle'},g.s||g.n),mk('circle',{r:12}),mk('text',{class:'n',dy:'.35em'},String(i+1)));
+ e.addEventListener('keydown',x=>{if(x.key==='Enter'||x.key===' '){x.preventDefault();see(i)}});pm.append(e)});
+pm.addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(pm.getScreenCTM().inverse());let b=-1,m=32;PG.forEach((g,i)=>{const d=Math.hypot(GX(g.o)-p.x,GY(g.a)-p.y);if(d<m){m=d;b=i}});if(b<0){const h=e.target.closest('.g');if(h)b=[...pm.querySelectorAll('.g')].indexOf(h)}if(b>=0)see(b)});
+const see=i=>{gi=i;location.hash='ground'};$('pb').onclick=()=>see(0);
+function play(){$('ph').append(pm)}
+function ground(){const g=PG[gi],c=count(g);$('gn').textContent=g.n;$('gs').textContent=gi?`${gi+1} of ${PG.length}. Has ${c===5?'all five':['','','','three','four'][c]} of Buluk Park's play features.`:`1 of ${PG.length}. The playground the others are matched to.`;
+ $('ge').replaceChildren(...FT.map(([k,t,d])=>{const l=el('li',g[k]?'':'none'),i=mk('svg',{class:'ic',viewBox:'0 0 24 24','aria-hidden':'true'});i.append(mk('path',{d}));l.append(i,el('span','',g[k]||`${t}: none listed`));return l}));
+ $('gw').replaceChildren(el('p','',g.more),el('p','mut',g.go));
+ const a=el('a','pill','Directions');a.style.textDecoration='none';a.target='_blank';a.rel='noopener';a.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(g.q+' VIC, Australia')+'&travelmode=transit';$('ga').replaceChildren(a)}
+const hop=d=>{gi=(gi+d+PG.length)%PG.length;ground()};$('gl').onclick=()=>hop(-1);$('gr').onclick=()=>hop(1);
+
 // Screens
-const V={go,pick,trip,near(){},map,stops,routes,stop,info(){}};
+const V={go,pick,trip,near(){},map,stops,routes,stop,play,ground,info(){}};
 function show(){let h=location.hash.slice(1);if(!V[h])h='go';if(h==='map'&&!keep)hot='';keep=false;
  document.querySelectorAll('.v').forEach(e=>e.hidden=e.id!==h);
- document.querySelectorAll('nav a').forEach(a=>{const c=a.hash.slice(1)===({stop:near?'near':'stops',routes:'info',pick:'go',trip:'go'}[h]||h);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.querySelectorAll('nav a').forEach(a=>{const c=a.hash.slice(1)===({stop:near?'near':'stops',routes:'info',pick:'go',trip:'go',ground:'play'}[h]||h);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  document.querySelector('main').scrollTop=0;V[h]()}
 addEventListener('hashchange',show);addEventListener('resize',()=>{keep=true;const h=location.hash.slice(1);if(V[h])V[h]();keep=false});
 // Swipe or arrow keys turn the page on the paged screens.
-const flip=d=>{const h=location.hash;if(h==='#stops')turn(d);else if(h==='#pick'){pgn+=d;pick()}else if(h==='#routes')step(d);else if(h==='#map'&&!big()){part=(part+d+parts().length)%parts().length;tapped=null;map()}};
+const flip=d=>{const h=location.hash;if(h==='#stops')turn(d);else if(h==='#pick'){pgn+=d;pick()}else if(h==='#routes')step(d);else if(h==='#ground')hop(d);else if(h==='#map'&&!big()){part=(part+d+parts().length)%parts().length;tapped=null;map()}};
 let x0,y0;const m=document.querySelector('main');m.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
 m.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x0;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(t.clientY-y0))flip(dx<0?1:-1)},{passive:true});
 addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')flip(1);if(e.key==='ArrowLeft')flip(-1)});
