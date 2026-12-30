@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:9117ebdc-5a65-5827-a436-1a05fb835f18</id>
   <title>Daily Brief</title>
-  <updated>2026-12-30T08:49:18Z</updated>
+  <updated>2026-12-30T23:06:48Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/daily.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Daily Brief — Thu 31 Dec 2026</title>
+    <id>urn:uuid:420dccf3-8489-517a-b864-1bf8c9167c2a</id>
+    <updated>2026-12-30T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Wall Street falls a third day; Fed minutes point to more hikes; White House sends Cuba war powers notice; SMFG to take control of Yes Bank.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-31.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Daily Brief — Wed 30 Dec 2026</title>
     <id>urn:uuid:2661ad73-f78e-567b-b4d7-996043e68c01</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>China threatens countermeasures as Trump says he&#x27;ll sign the AI chip export bill; SK Hynix starts HBM4E mass output early; nor&#x27;easter threatens US East Coast.</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-28.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>Daily Brief — Sun 27 Dec 2026</title>
-    <id>urn:uuid:5a1cd6cd-3d9e-591c-b03a-71bfcaf0be15</id>
-    <updated>2026-12-26T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Holiday-thin edition: Malaysia&#x27;s Umno quits government posts, Maybank2u web outage, Japan and Korea snow chaos, Victoria catastrophic fire warning.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-27.epub" type="application/epub+zip"/>
   </entry>
 </feed>
