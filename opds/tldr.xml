@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:8a11ee9a-4bb0-5259-863b-600e32b4367e</id>
   <title>TLDR Pre-Market</title>
-  <updated>2026-12-29T23:06:00Z</updated>
+  <updated>2026-12-30T08:49:18Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/tldr.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>TLDR Pre-Market — Wed 30 Dec 2026</title>
+    <id>urn:uuid:644d606f-6966-5d20-b0e0-a7fcc44263c1</id>
+    <updated>2026-12-29T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>AWS runs OpenAI&#x27;s Codex agents on Bedrock; Claude Opus/Sonnet 5.6 land on Google Cloud; Anthropic criticised over a Claude Desktop data-collection module; WSJ says AI&#x27;s job impact is mostly the data-centre build-out.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-30.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>TLDR Pre-Market — Tue 29 Dec 2026</title>
     <id>urn:uuid:1dc4599c-d6c9-5322-8a5f-c18460bb50b5</id>
@@ -15,14 +24,5 @@
     <dc:language>en</dc:language>
     <summary>Nvidia plans its own frontier models and chip-rental business; Amazon in AI shopping-agent talks with Meta and OpenAI; SSI files trademarks hinting at a commercial launch; Goodfire raises a $200M Series C.</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-29.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>TLDR Pre-Market — Sat 26 Dec 2026</title>
-    <id>urn:uuid:246b9c01-473f-57bb-a3cf-b350c9edc781</id>
-    <updated>2026-12-25T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Cancelled Nvidia orders flood the secondhand GPU market, testing GPU-backed debt; Trump to sign a bill restricting advanced chip exports to China; OpenAI resumes an experimental model under tighter controls; Meta filing says staff knew its AI could cost publishers traffic.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-26.epub" type="application/epub+zip"/>
   </entry>
 </feed>
