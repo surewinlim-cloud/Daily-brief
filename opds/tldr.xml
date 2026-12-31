@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:8a11ee9a-4bb0-5259-863b-600e32b4367e</id>
   <title>TLDR Pre-Market</title>
-  <updated>2026-12-30T23:06:48Z</updated>
+  <updated>2026-12-31T08:49:19Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/tldr.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>TLDR Pre-Market — Thu 31 Dec 2026</title>
+    <id>urn:uuid:ff49ff74-08b2-5e98-912c-2b4ff6b28626</id>
+    <updated>2026-12-30T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Hackers copy code from Google&#x27;s Gemini 4 Hydrogen and Carbon models; Moore Threads pitches a 96GB Chinese GPU against Nvidia; SpaceX files for a 605-satellite lunar network; Bloomberg Opinion sees &#x27;good enough&#x27; AI squeezing top labs in 2027.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-31.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>TLDR Pre-Market — Wed 30 Dec 2026</title>
     <id>urn:uuid:644d606f-6966-5d20-b0e0-a7fcc44263c1</id>
