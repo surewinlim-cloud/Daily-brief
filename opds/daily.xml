@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:9117ebdc-5a65-5827-a436-1a05fb835f18</id>
   <title>Daily Brief</title>
-  <updated>2027-01-01T08:49:15Z</updated>
+  <updated>2027-01-01T23:07:17Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/daily.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>Daily Brief — Sat 02 Jan 2027</title>
+    <id>urn:uuid:ec52ee7a-5b87-544f-8c3c-00fedb38af36</id>
+    <updated>2027-01-01T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>Trump keeps troop option open on Cuba; Kashmir avalanches kill 72; Lee eyes 2027 peace talks with North Korea</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2027-01-02.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>Daily Brief — Fri 01 Jan 2027</title>
     <id>urn:uuid:233bcfd7-bbf7-547f-9cee-214a3a26d22f</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>S&amp;P 500 posts first death cross since 2025 as chips slide; Google discloses Gemini code theft; Singapore Pools breach hits 494,000</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-30.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>Daily Brief — Tue 29 Dec 2026</title>
-    <id>urn:uuid:e850cc0e-4c94-59aa-a898-6d537b37cb0d</id>
-    <updated>2026-12-28T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>39 stories: World Business: Tech, World Business: Finance &amp; Markets, Singapore, Southeast Asia, Japan, South Korea, Australia, United States, China, India</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/daily/daily-brief-2026-12-29.epub" type="application/epub+zip"/>
   </entry>
 </feed>
