@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:8a11ee9a-4bb0-5259-863b-600e32b4367e</id>
   <title>TLDR Pre-Market</title>
-  <updated>2026-12-31T23:08:02Z</updated>
+  <updated>2027-01-01T08:49:15Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/tldr.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>TLDR Pre-Market — Fri 01 Jan 2027</title>
+    <id>urn:uuid:c5adbd86-ca61-5653-b9fe-d5fe4fa2d113</id>
+    <updated>2026-12-31T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>SpaceX regains Anthropic model access after Grok distillation row; OpenAI weighs going fully vertical on chips, leaning on optical links and HBM; NSA flags weaknesses in ECC, DSA and Diffie-Hellman; xAI opens Grok 5 beta.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2027-01-01.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>TLDR Pre-Market — Thu 31 Dec 2026</title>
     <id>urn:uuid:ff49ff74-08b2-5e98-912c-2b4ff6b28626</id>
