@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:uuid:8a11ee9a-4bb0-5259-863b-600e32b4367e</id>
   <title>TLDR Pre-Market</title>
-  <updated>2027-01-01T23:07:17Z</updated>
+  <updated>2027-01-02T08:49:04Z</updated>
   <author><name>Claude</name></author>
   <link rel="self" href="https://surewinlim-cloud.github.io/Daily-brief/opds/tldr.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="up" href="https://surewinlim-cloud.github.io/Daily-brief/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <title>TLDR Pre-Market — Sat 02 Jan 2027</title>
+    <id>urn:uuid:d1231aff-b703-59c0-beec-11565d7746f4</id>
+    <updated>2027-01-01T23:30:00Z</updated>
+    <author><name>Claude</name></author>
+    <dc:language>en</dc:language>
+    <summary>SpaceXSI opens Grok 5 beta at half-price API; Nvidia-backed Starcloud wins FCC nod for 88,000 data-centre satellites; top AI labs sign White House accord on outside safety audits; China readies measured retaliation to US chip curbs.</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2027-01-02.epub" type="application/epub+zip"/>
+  </entry>
   <entry>
     <title>TLDR Pre-Market — Fri 01 Jan 2027</title>
     <id>urn:uuid:c5adbd86-ca61-5653-b9fe-d5fe4fa2d113</id>
@@ -33,14 +42,5 @@
     <dc:language>en</dc:language>
     <summary>AWS runs OpenAI&#x27;s Codex agents on Bedrock; Claude Opus/Sonnet 5.6 land on Google Cloud; Anthropic criticised over a Claude Desktop data-collection module; WSJ says AI&#x27;s job impact is mostly the data-centre build-out.</summary>
     <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-30.epub" type="application/epub+zip"/>
-  </entry>
-  <entry>
-    <title>TLDR Pre-Market — Tue 29 Dec 2026</title>
-    <id>urn:uuid:1dc4599c-d6c9-5322-8a5f-c18460bb50b5</id>
-    <updated>2026-12-28T23:30:00Z</updated>
-    <author><name>Claude</name></author>
-    <dc:language>en</dc:language>
-    <summary>Nvidia plans its own frontier models and chip-rental business; Amazon in AI shopping-agent talks with Meta and OpenAI; SSI files trademarks hinting at a commercial launch; Goodfire raises a $200M Series C.</summary>
-    <link rel="http://opds-spec.org/acquisition" href="https://surewinlim-cloud.github.io/Daily-brief/editions/tldr/tldr-premarket-2026-12-29.epub" type="application/epub+zip"/>
   </entry>
 </feed>
